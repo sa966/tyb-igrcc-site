@@ -1,0 +1,26 @@
+---
+tyb_env: staging
+tyb_dir: /root/tyb-golf-monorepo
+tyb_checkout: push # no GitHub access: the operator pushes the ref over SSH
+manage_host: false # shared server: never touch packages, docker, swap or firewall
+tyb_hostnames: [stg-admin]
+api_root_redirect: false
+api_port: 3801
+minio_port: 7101
+admin_port: 5002
+admin_project: staging
+site_hostname: stg-cms # the CMS
+site_public_hostname: stg # the public website
+site_port: 5003
+site_project: staging-site
+site_api_base_url: https://stg-admin.tybigrcc.ng/api/v1
+site_scoreboard_url: https://stg-admin.tybigrcc.ng/scoreboard
+site_admin_url: https://stg-admin.tybigrcc.ng
+# The shared server's existing staging certificate; Cloudflare (full mode) fronts it.
+site_tls_cert: /etc/letsencrypt/live/staging.tybgolfclub.aiq.ng/fullchain.pem
+site_tls_key: /etc/letsencrypt/live/staging.tybgolfclub.aiq.ng/privkey.pem
+nginx_conf_name: staging.conf
+nginx_exclusive: false
+legacy_domain: staging.tybgolfclub.aiq.ng
+legacy_redirects: false
+backups_enabled: false

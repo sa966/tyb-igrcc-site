@@ -1,0 +1,14 @@
+name: golf_app_client
+description: Dart client for Golf App gRPC services
+version: 1.0.0
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  protobuf: ^3.1.0
+  grpc: ^3.2.4
+
+dev_dependencies:
+  protoc_plugin: ^21.1.2
+

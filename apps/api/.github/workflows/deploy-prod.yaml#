@@ -1,0 +1,38 @@
+name: Deploy To Production
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+
+jobs:
+  tests:
+    name: Tests
+    uses: ./.github/workflows/tests.yml#
+
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    environment: prod
+    needs: tests
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy with MetalDeploy
+        uses: OpsGuild/MetalDeploy@v1.0.0
+        with:
+          git_auth_method: token
+          git_url: ${{ secrets.GIT_URL }}
+          git_token: ${{ secrets.GIT_TOKEN }}
+          git_user: ${{ github.actor }}
+          remote_host: ${{ secrets.REMOTE_HOST }}
+          remote_password: ${{ secrets.REMOTE_PASSWORD }}
+          deployment_type: baremetal
+          baremetal_command: "make up env=prod && make migrate env=prod"
+          environment: prod
+          use_sudo: true

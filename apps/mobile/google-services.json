@@ -1,0 +1,86 @@
+{
+  "project_info": {
+    "project_number": "772562400666",
+    "project_id": "tyb-golf-1997f",
+    "storage_bucket": "tyb-golf-1997f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:772562400666:android:25a96f4583ce6152bff623",
+        "android_client_info": {
+          "package_name": "com.tyb.igcc"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "772562400666-6tk5qbpcv85rjt3mgmv40hvt8kod7vj6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tyb.igcc",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "772562400666-7udpmj1e2l4nnn0gvlseen57ru2n4ibo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tyb.igcc",
+            "certificate_hash": "3a28f71e37edde9cca7ab06d883dbbe6ec2be0bd"
+          }
+        },
+        {
+          "client_id": "772562400666-7vk8j18ueaelr6fgl7guvqa1dqv3mjvk.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tyb.igcc",
+            "certificate_hash": "a9c07db85dec055b9ec8a03bd12d3860b31a9774"
+          }
+        },
+        {
+          "client_id": "772562400666-944smh6ulmgolmp2ni048d0sk91bjlui.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tyb.igcc",
+            "certificate_hash": "880f64b901ddf9162b2cfad9755a8d8b0e436737"
+          }
+        },
+        {
+          "client_id": "772562400666-q6osf9v5ks0rd7cp4oh0n6iaeksvq0hq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tyb.igcc",
+            "certificate_hash": "1d43cda9b3fea45090063dfb0870b0d1b6217e25"
+          }
+        },
+        {
+          "client_id": "772562400666-dh63md87icl52v85gb2ja0kel9ci2b0a.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiQzBGDiiJpVhGulm-4D1EsJlbjOGjpTw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "772562400666-dh63md87icl52v85gb2ja0kel9ci2b0a.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "772562400666-1fsuatdaqon4flp8n9at65v24f9heteh.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.tybigcc.aiq"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

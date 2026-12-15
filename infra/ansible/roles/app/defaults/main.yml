@@ -1,0 +1,4 @@
+---
+# fresh: bring every container up (new server); deploy: rebuild only the API
+# container while it keeps serving (apps/api `make redeploy-app`).
+app_mode: deploy

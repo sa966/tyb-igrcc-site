@@ -1,0 +1,1362 @@
+{
+  "brand": {
+    "siteTitle": "TYB IGRCC",
+    "description": "18 Holes, Over 230 Acres, One Legacy built in the heart of Abuja by soldiers, for all who love the game.",
+    "shareImage": "sunrise-cypress",
+    "appStoreUrl": "https://apps.apple.com/ng/app/tyb-igrcc-golf-club/id6759898608",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.tyb.igcc",
+    "popup": {
+      "enabled": false,
+      "delayMs": 1400,
+      "appEyebrow": "The app",
+      "appTitle": "Your tee sheet, in your pocket.",
+      "appText": "Book tee times, score your round and follow the leaderboard from your phone.",
+      "appNotNow": "Not now, take me to the site",
+      "newsEyebrow": "Club news",
+      "newsTitle": "News from the fairway.",
+      "newsText": "Results, induction days and course notices, sent to your inbox.",
+      "newsInterests": [
+        "Results",
+        "Tournaments",
+        "Course notices",
+        "Induction days"
+      ],
+      "newsInterestsLegend": "What would you like to hear about",
+      "newsButton": "Subscribe",
+      "newsFine": "You can unsubscribe at any time.",
+      "newsSuccessTitle": "You are on the list.",
+      "newsSuccessText": "Thank you. We will send results, induction days and course notices to your inbox."
+    }
+  },
+  "nav": [
+    {
+      "label": "The Course",
+      "href": "/course",
+      "show": true
+    },
+    {
+      "label": "Membership",
+      "href": "/membership",
+      "show": true
+    },
+    {
+      "label": "Tournaments",
+      "href": "/scoreboard",
+      "show": true
+    },
+    {
+      "label": "Club news",
+      "href": "/news",
+      "show": true
+    }
+  ],
+  "cta": {
+    "label": "Book a tee time",
+    "href": "/book"
+  },
+  "footer": {
+    "crestAlt": "TYB IGRCC crest",
+    "clubName": "Tukur Yusuf Buratai International Golf Resort & Country Club",
+    "address": "Mambilla Barracks\nAbuja, Nigeria",
+    "findUsLabel": "Find us",
+    "followLabel": "Follow",
+    "onlineLabel": "Online",
+    "instagram": "@tybgolfclub",
+    "x": "tybgolfclub",
+    "xLabel": "X",
+    "instagramLabel": "",
+    "website": "tybigrcc.ng",
+    "patronLine": "Life Patron: Gen. Tukur Yusuf Buratai (rtd)",
+    "credit": "Designed and developed by AIQ Limited.",
+    "legal": "© Tukur Yusuf Buratai International Golf Resort & Country Club. All rights reserved",
+    "newsLabel": "Club news",
+    "newsPrompt": "News from the fairway.",
+    "newsButton": "Sign up"
+  },
+  "home": {
+    "seo": {
+      "title": "TYB IGRCC · Come and Recreate",
+      "description": "Eighteen holes on 230 acres in Abuja, owned by the soldiers who serve and the soldiers who served."
+    },
+    "hero": {
+      "headlineA": "Come and",
+      "headlineB": "Recreate.",
+      "subline": "18 Holes, Over 230 Acres, One Legacy built in the heart of Abuja by soldiers, for all who love the game.",
+      "primary": {
+        "label": "Become a member",
+        "href": "/membership#apply"
+      },
+      "secondary": {
+        "label": "",
+        "href": ""
+      },
+      "photo": "aerial-green",
+      "statusLabel": "",
+      "courseStatus": ""
+    },
+    "tribute": {
+      "photo": "buratai-portrait",
+      "heading": "A life of service. A legacy beyond the course.",
+      "author": "H.E. Lt. Gen. Tukur Yusufu Buratai (Rtd.), CFR",
+      "role": "Former Chief of Army Staff & Former Nigerian Ambassador to the Republic of Benin",
+      "officers": [
+        {
+          "role": "Captain",
+          "name": "Brig.-Gen. Nicholas Ashinze",
+          "photo": ""
+        },
+        {
+          "role": "Vice Captain",
+          "name": "Dr Ali Peters",
+          "photo": ""
+        },
+        {
+          "role": "General Secretary",
+          "name": "Prince Adetunji Adeyeye",
+          "photo": ""
+        },
+        {
+          "role": "Lady Captain",
+          "name": "Jumai Adamu",
+          "photo": ""
+        },
+        {
+          "role": "Competition Secretary",
+          "name": "David Gabriel",
+          "photo": ""
+        },
+        {
+          "role": "Course Officer",
+          "name": "Stephen Okpe",
+          "photo": ""
+        },
+        {
+          "role": "Financial Secretary",
+          "name": "Haastrup Samuel",
+          "photo": ""
+        },
+        {
+          "role": "Treasurer",
+          "name": "Isaiah Okonofua",
+          "photo": ""
+        },
+        {
+          "role": "House and Bar Officer",
+          "name": "Charles Ona",
+          "photo": ""
+        }
+      ]
+    },
+    "gallery": {
+      "eyebrow": "",
+      "heading": "Moments at TYB.",
+      "intro": "",
+      "photos": [
+        {
+          "photo": "tyb-event-01",
+          "alt": "TYB IGRCC event photograph 01"
+        },
+        {
+          "photo": "tyb-event-02",
+          "alt": "TYB IGRCC event photograph 02"
+        },
+        {
+          "photo": "tyb-event-03",
+          "alt": "TYB IGRCC event photograph 03"
+        },
+        {
+          "photo": "tyb-event-04",
+          "alt": "TYB IGRCC event photograph 04"
+        },
+        {
+          "photo": "tyb-event-05",
+          "alt": "TYB IGRCC event photograph 05"
+        },
+        {
+          "photo": "tyb-event-06",
+          "alt": "TYB IGRCC event photograph 06"
+        },
+        {
+          "photo": "tyb-event-07",
+          "alt": "TYB IGRCC event photograph 07"
+        },
+        {
+          "photo": "tyb-event-08",
+          "alt": "TYB IGRCC event photograph 08"
+        },
+        {
+          "photo": "tyb-event-09",
+          "alt": "TYB IGRCC event photograph 09"
+        },
+        {
+          "photo": "tyb-event-10",
+          "alt": "TYB IGRCC event photograph 10"
+        },
+        {
+          "photo": "tyb-event-11",
+          "alt": "TYB IGRCC event photograph 11"
+        },
+        {
+          "photo": "tyb-event-12",
+          "alt": "TYB IGRCC event photograph 12"
+        },
+        {
+          "photo": "tyb-event-13",
+          "alt": "TYB IGRCC event photograph 13"
+        },
+        {
+          "photo": "tyb-event-14",
+          "alt": "TYB IGRCC event photograph 14"
+        },
+        {
+          "photo": "tyb-event-15",
+          "alt": "TYB IGRCC event photograph 15"
+        },
+        {
+          "photo": "tyb-event-16",
+          "alt": "TYB IGRCC event photograph 16"
+        },
+        {
+          "photo": "tyb-event-17",
+          "alt": "TYB IGRCC event photograph 17"
+        },
+        {
+          "photo": "tyb-event-18",
+          "alt": "TYB IGRCC event photograph 18"
+        },
+        {
+          "photo": "tyb-event-19",
+          "alt": "TYB IGRCC event photograph 19"
+        },
+        {
+          "photo": "tyb-event-20",
+          "alt": "TYB IGRCC event photograph 20"
+        },
+        {
+          "photo": "tyb-event-21",
+          "alt": "TYB IGRCC event photograph 21"
+        },
+        {
+          "photo": "tyb-event-22",
+          "alt": "TYB IGRCC event photograph 22"
+        },
+        {
+          "photo": "tyb-event-23",
+          "alt": "TYB IGRCC event photograph 23"
+        },
+        {
+          "photo": "tyb-event-24",
+          "alt": "TYB IGRCC event photograph 24"
+        },
+        {
+          "photo": "tyb-event-25",
+          "alt": "TYB IGRCC event photograph 25"
+        },
+        {
+          "photo": "tyb-event-26",
+          "alt": "TYB IGRCC event photograph 26"
+        },
+        {
+          "photo": "tyb-event-27",
+          "alt": "TYB IGRCC event photograph 27"
+        },
+        {
+          "photo": "tyb-event-28",
+          "alt": "TYB IGRCC event photograph 28"
+        },
+        {
+          "photo": "tyb-event-29",
+          "alt": "TYB IGRCC event photograph 29"
+        },
+        {
+          "photo": "tyb-event-30",
+          "alt": "TYB IGRCC event photograph 30"
+        },
+        {
+          "photo": "tyb-event-31",
+          "alt": "TYB IGRCC event photograph 31"
+        },
+        {
+          "photo": "tyb-event-32",
+          "alt": "TYB IGRCC event photograph 32"
+        },
+        {
+          "photo": "tyb-event-33",
+          "alt": "TYB IGRCC event photograph 33"
+        },
+        {
+          "photo": "tyb-event-34",
+          "alt": "TYB IGRCC event photograph 34"
+        },
+        {
+          "photo": "tyb-event-35",
+          "alt": "TYB IGRCC event photograph 35"
+        },
+        {
+          "photo": "tyb-event-36",
+          "alt": "TYB IGRCC event photograph 36"
+        },
+        {
+          "photo": "tyb-event-37",
+          "alt": "TYB IGRCC event photograph 37"
+        },
+        {
+          "photo": "tyb-event-38",
+          "alt": "TYB IGRCC event photograph 38"
+        },
+        {
+          "photo": "tyb-event-39",
+          "alt": "TYB IGRCC event photograph 39"
+        },
+        {
+          "photo": "tyb-event-40",
+          "alt": "TYB IGRCC event photograph 40"
+        }
+      ]
+    },
+    "land": {
+      "image": "sunrise-cypress",
+      "eyebrow": "",
+      "line": "A course to care for today. A destination to share with West Africa tomorrow.",
+      "link": {
+        "label": "Our Impact",
+        "href": "#impact"
+      }
+    },
+    "story": {
+      "eyebrow": "",
+      "heading": "Eighteen holes. One beautiful Abuja morning.",
+      "intro": "Fresh air, open skies and good company. From the first tee to the last putt, every hole asks something of you and gives back a story to share at the clubhouse.",
+      "outLabel": "Out",
+      "inLabel": "In",
+      "stepSeconds": 5,
+      "chapters": [
+        {
+          "title": "",
+          "line": "",
+          "photo": "sunrise-cypress"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "sunrise-cypress"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "aerial-green"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "aerial-green"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "pond-fairway"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "long-shadows"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "long-shadows"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "dusk-flag"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "dusk-flag"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "club-sunset"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "bunker-shot"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "bunker-shot"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "red-trousers"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "red-trousers"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "mountain-tee"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "caddie-dunes"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "caddie-dunes"
+        },
+        {
+          "title": "",
+          "line": "",
+          "photo": "walking-bags"
+        }
+      ]
+    },
+    "course": {
+      "link": {
+        "label": "See all eighteen holes",
+        "href": "/course"
+      }
+    },
+    "membership": {
+      "eyebrow": "",
+      "heading": "Every golfer has a first tee.",
+      "intro": "New to golf or returning to the game, you deserve a proper welcome. Through structured induction, instruction and mentoring, we help golfers grow in skill, confidence and respect for the game.",
+      "link": {
+        "label": "Ask about membership",
+        "href": "/membership"
+      },
+      "steps": [
+        {
+          "n": "01",
+          "title": "The oath",
+          "line": "Taken together, on the first tee."
+        },
+        {
+          "n": "02",
+          "title": "The clubhouse",
+          "line": "A tour, and your first proper introduction."
+        },
+        {
+          "n": "03",
+          "title": "The reception",
+          "line": "Drinks with the captain and the committee."
+        },
+        {
+          "n": "04",
+          "title": "The putt",
+          "line": "A friendly contest run by the club professional."
+        }
+      ]
+    },
+    "impact": {
+      "heading": "Recent milestones.",
+      "intro": "These are recent ways TYB has supported the people and community around the game.",
+      "items": [
+        {
+          "figure": "113",
+          "title": "New members welcomed",
+          "line": "In October 2026, TYB inducted 113 new members at its third induction kitty, with golf, an oath-taking and a clubhouse tour.",
+          "source": {
+            "label": "Read report (Independent)",
+            "href": "https://independent.ng/tyb-golf-club-inducts-ayu-wada-111-others-at-2026-kitty/"
+          }
+        },
+        {
+          "figure": "2026",
+          "title": "Better facilities for caddies",
+          "line": "A new caddie shed opened in August with washrooms and a canteen for caddies serving members and guests.",
+          "source": {
+            "label": "Read report (NAN)",
+            "href": "https://nannews.ng/tyb-golf-club-inaugurates-new-caddy-shed-in-abuja/"
+          }
+        },
+        {
+          "figure": "250+",
+          "title": "Golfers at a national tournament",
+          "line": "TYB hosted the 2025 African Natural Resources and Energy Investment Summit golf tournament, with at least 250 golfers taking part.",
+          "source": {
+            "label": "Read report (NAN)",
+            "href": "https://nannews.ng/oluwatola-wins-4th-afnis-golf-tournament/"
+          }
+        }
+      ]
+    },
+    "game": {
+      "eyebrow": "",
+      "heading": "Competition brings us together.",
+      "intro": "From the 300-player Captain’s Tee and the 400-player Ladies’ Open to the weekly Ladies’ Kitty, our competitions make room for talent, friendship and fair play. We have also hosted part of Nigeria’s 65th Independence golf week.",
+      "cardLabel": "On the scoreboard",
+      "liveLabel": "Live",
+      "finalLabel": "Latest",
+      "thruLabel": "Thru",
+      "emptyText": "No tournament is on the scoreboard right now.",
+      "previewText": "Live scoreboard data is unavailable in this local preview.",
+      "previewLink": {
+        "label": "View live scoreboard",
+        "href": "https://scoreboard.tybigrcc.ng/"
+      },
+      "openLabel": "Open the scoreboard",
+      "link": {
+        "label": "See the scoreboard",
+        "href": "/scoreboard"
+      }
+    },
+    "caddies": {
+      "eyebrow": "",
+      "heading": "A lounge of their own.",
+      "emphasis": "lounge",
+      "text": "In August 2026, TYB opened a new lounge for its caddies, with bathrooms, a canteen and a proper place to rest between rounds. It gives practical meaning to what members have long called them: co-owners of the club.",
+      "image": "caddies-lounge"
+    },
+    "app": {
+      "eyebrow": "",
+      "heading": "Good service, before you reach the first tee.",
+      "text": "Booking a time, following a round or checking your account should feel simple. The app brings those everyday services closer, while our people make the welcome personal.",
+      "features": [
+        "Reserve a tee time and invite a guest",
+        "Score your round hole by hole",
+        "Follow tournament leaderboards live",
+        "Pay and check statements"
+      ],
+      "iosImage": "app-ios-home",
+      "androidImage": "app-android-book",
+      "videoPoster": "app-video-poster",
+      "video": "app-video",
+      "captionIos": "iPhone",
+      "captionAndroid": "Android",
+      "captionVideo": "Watch the booking, 0:17"
+    },
+    "finale": {
+      "eyebrow": "",
+      "headlineA": "Come and",
+      "headlineB": "Recreate.",
+      "text": "Come to play, learn or compete. Leave with more than a score: good company, a course worth caring for, and a place in the Club’s story. Your first tee time can be the beginning.",
+      "button": {
+        "label": "Request an introduction",
+        "href": "/membership#apply"
+      }
+    }
+  },
+  "course": {
+    "seo": {
+      "title": "The Course · TYB IGRCC",
+      "description": "Eighteen holes on 230 acres in Abuja, drawn hole by hole."
+    },
+    "eyebrow": "",
+    "headingA": "Eighteen",
+    "headingB": "holes.",
+    "intro": "Two hundred and thirty acres of Abuja, walked in good company. Pick a hole to see its plan.",
+    "photo": "aerial-green",
+    "holeByHole": "Hole by hole",
+    "planNote": "Plans are drawn as illustrations in the yardage-book style. Official drawings will follow from the club.",
+    "holeNotePlaceholder": "The head professional’s note for this hole will follow: where to aim the drive, what the green does, and the club to take.",
+    "scorecardEyebrow": "Scorecard",
+    "scorecardHeading": "The card, hole by hole.",
+    "scorecardNote": "Meters from the club scorecard: the gents’ tees (yellow, 5,495 m) and the ladies’ tees (red, 4,899 m). Par 72. Course rating and slope to follow.",
+    "holes": [
+      {
+        "no": 1,
+        "par": 4,
+        "metersMen": 340,
+        "metersWomen": 292,
+        "index": 2,
+        "plan": "dogleg",
+        "note": ""
+      },
+      {
+        "no": 2,
+        "par": 3,
+        "metersMen": 102,
+        "metersWomen": 100,
+        "index": 9,
+        "plan": "short",
+        "note": ""
+      },
+      {
+        "no": 3,
+        "par": 5,
+        "metersMen": 397,
+        "metersWomen": 346,
+        "index": 11,
+        "plan": "dogleg",
+        "note": ""
+      },
+      {
+        "no": 4,
+        "par": 4,
+        "metersMen": 349,
+        "metersWomen": 266,
+        "index": 8,
+        "plan": "carry",
+        "note": ""
+      },
+      {
+        "no": 5,
+        "par": 5,
+        "metersMen": 408,
+        "metersWomen": 333,
+        "index": 16,
+        "plan": "dogleg",
+        "note": ""
+      },
+      {
+        "no": 6,
+        "par": 3,
+        "metersMen": 191,
+        "metersWomen": 190,
+        "index": 4,
+        "plan": "short",
+        "note": ""
+      },
+      {
+        "no": 7,
+        "par": 4,
+        "metersMen": 360,
+        "metersWomen": 315,
+        "index": 6,
+        "plan": "dogleg",
+        "note": ""
+      },
+      {
+        "no": 8,
+        "par": 4,
+        "metersMen": 239,
+        "metersWomen": 197,
+        "index": 12,
+        "plan": "carry",
+        "note": ""
+      },
+      {
+        "no": 9,
+        "par": 4,
+        "metersMen": 253,
+        "metersWomen": 193,
+        "index": 15,
+        "plan": "dogleg",
+        "note": ""
+      },
+      {
+        "no": 10,
+        "par": 4,
+        "metersMen": 358,
+        "metersWomen": 350,
+        "index": 1,
+        "plan": "carry",
+        "note": ""
+      },
+      {
+        "no": 11,
+        "par": 3,
+        "metersMen": 179,
+        "metersWomen": 143,
+        "index": 3,
+        "plan": "short",
+        "note": ""
+      },
+      {
+        "no": 12,
+        "par": 4,
+        "metersMen": 287,
+        "metersWomen": 275,
+        "index": 14,
+        "plan": "carry",
+        "note": ""
+      },
+      {
+        "no": 13,
+        "par": 4,
+        "metersMen": 389,
+        "metersWomen": 378,
+        "index": 5,
+        "plan": "dogleg",
+        "note": ""
+      },
+      {
+        "no": 14,
+        "par": 5,
+        "metersMen": 438,
+        "metersWomen": 428,
+        "index": 17,
+        "plan": "dogleg",
+        "note": ""
+      },
+      {
+        "no": 15,
+        "par": 4,
+        "metersMen": 392,
+        "metersWomen": 375,
+        "index": 7,
+        "plan": "dogleg",
+        "note": ""
+      },
+      {
+        "no": 16,
+        "par": 5,
+        "metersMen": 432,
+        "metersWomen": 392,
+        "index": 18,
+        "plan": "dogleg",
+        "note": ""
+      },
+      {
+        "no": 17,
+        "par": 3,
+        "metersMen": 146,
+        "metersWomen": 140,
+        "index": 10,
+        "plan": "short",
+        "note": ""
+      },
+      {
+        "no": 18,
+        "par": 4,
+        "metersMen": 235,
+        "metersWomen": 186,
+        "index": 13,
+        "plan": "carry",
+        "note": ""
+      }
+    ]
+  },
+  "membership": {
+    "seo": {
+      "title": "Membership · TYB IGRCC",
+      "description": "By induction, a new class every season. Plans and how to apply."
+    },
+    "eyebrow": "",
+    "headingA": "Becoming ",
+    "headingB": "a Member",
+    "intro": "There is no queue to join and no form to fill in blind. You are introduced, you play with the club, and the committee welcomes each new class.",
+    "photo": "dusk-flag",
+    "primary": {
+      "label": "Become a member",
+      "href": "#apply"
+    },
+    "secondary": {
+      "label": "See the plans",
+      "href": "#plans"
+    },
+    "howEyebrow": "Steps to be a member ",
+    "steps": [
+      {
+        "n": "01",
+        "title": "Introduced",
+        "line": "A member proposes you and a second member supports it."
+      },
+      {
+        "n": "02",
+        "title": "Played",
+        "line": "A round with members of the committee."
+      },
+      {
+        "n": "03",
+        "title": "Inducted",
+        "line": "You take the oath with the whole class, then tour the clubhouse."
+      },
+      {
+        "n": "04",
+        "title": "Welcomed",
+        "line": "A reception with the captain, and a putting contest to close."
+      }
+    ],
+    "includesEyebrow": "What it includes",
+    "includesHeading": "The course, the clubhouse, the company.",
+    "includes": [
+      "Play the eighteen holes on the days the course is open",
+      "Book tee times and invite guests from the app",
+      "Enter the kitties, the captain’s tournament and the opens",
+      "Use the clubhouse, putting green and driving range",
+      "Take part in induction days, socials and prize-givings"
+    ],
+    "plansEyebrow": "Plans",
+    "plansHeading": "Choose your plan",
+    "plansNote": "Choose the membership category that fits you, then complete your application. The committee will confirm the details with you.",
+    "plansEmpty": "The plans are being updated. Please call the club.",
+    "previewPlans": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440224",
+        "name": "Corporate Membership",
+        "type": "corporate",
+        "description": "Corporate membership for up to 15 people",
+        "months": 12,
+        "price": 7000000,
+        "benefits": []
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440223",
+        "name": "Family Membership",
+        "type": "family",
+        "description": "Family membership for up to 4 people",
+        "months": 12,
+        "price": 1500000,
+        "benefits": []
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440221",
+        "name": "Individual Female Membership",
+        "type": "individual",
+        "description": "Annual membership for individual female members",
+        "months": 12,
+        "price": 800000,
+        "benefits": []
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440222",
+        "name": "Individual Male Membership",
+        "type": "individual",
+        "description": "Annual membership for individual male members",
+        "months": 12,
+        "price": 1000000,
+        "benefits": []
+      },
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440229",
+        "name": "Junior Membership",
+        "type": "junior",
+        "description": "Junior membership for members 18 years and below",
+        "months": 12,
+        "price": 100000,
+        "benefits": []
+      }
+    ],
+    "previewPlansNote": "Showing published reference plans for local preview. Connect the membership service to submit an application.",
+    "previewFormNote": "These reference plans are for preview only. Connect the membership service before submitting.",
+    "formEyebrow": "Become a member",
+    "formHeadingA": "Start your",
+    "formHeadingB": "application.",
+    "formSteps": [
+      "Send your application",
+      "A member introduces you",
+      "Play a round with the committee",
+      "Join the next induction day"
+    ],
+    "formNote": "The membership committee reviews every application.",
+    "consent": "I agree to the club rules and to be contacted about my application.",
+    "submit": "Submit application",
+    "fine": "Nothing is charged until you are elected.",
+    "talk": "Prefer to talk first? Ask the secretary at Mambilla Barracks, Abuja.",
+    "successTitle": "Application sent.",
+    "successText": "The membership committee will be in touch on WhatsApp or email. Keep this reference.",
+    "dropLabel": "The club",
+    "dropLine": "More than six hundred members, and the list is still growing.",
+    "dropEyebrow": "Members",
+    "dropBig": "600+"
+  },
+  "book": {
+    "seo": {
+      "title": "Book a tee time · TYB IGRCC",
+      "description": "Request a tee time at TYB IGRCC, Mambilla Barracks, Abuja. Members can book instantly in the app."
+    },
+    "back": "Back to the club",
+    "headingA": "Book a",
+    "headingB": "tee time.",
+    "sentA": "Request",
+    "sentB": "sent.",
+    "wentA": "That time",
+    "wentB": "went.",
+    "photo": "aerial-green",
+    "firstTee": "06:40",
+    "lastTee": "08:08",
+    "intervalMinutes": 8,
+    "maxPlayers": 4,
+    "daysAhead": 7,
+    "blocked": [
+      "06:40",
+      "06:48",
+      "07:12",
+      "07:44"
+    ],
+    "sampleLabel": false,
+    "sampleBadgeLabel": "Sample",
+    "sampleNote": "Sample availability until the starter connects the live tee sheet.",
+    "appNote": "Members can book instantly in the app. This form sends a request to the starter.",
+    "previewAppNote": "Local preview only: tee-time availability is sample data and requests are saved locally, not sent to the club.",
+    "chooseTime": "Choose a time",
+    "playersHelp": "Up to four players per time.",
+    "whoHeading": "Who is playing",
+    "confirmHeading": "Check and send",
+    "rulesLabel": "I have read the club rules and etiquette.",
+    "afterNote": "The starter confirms every request by WhatsApp. Nothing is charged now.",
+    "sentHeading": "Your request is with the starter.",
+    "sentText": "You will hear back on WhatsApp before the day. Keep this reference if you need to change or cancel.",
+    "takenText": "Someone asked for it a moment before you. Pick one of the nearest times instead.",
+    "waitingNote": "We will message you if it opens up again.",
+    "sentEyebrow": "Request sent",
+    "sentLine": "The starter confirms by WhatsApp before the day.",
+    "nearestHeading": "Nearest open times",
+    "noOtherTimes": "No other times are open on this day.",
+    "anotherDay": "Or try another day",
+    "chooseAnother": "Choose another time"
+  },
+  "newsPage": {
+    "seo": {
+      "title": "Club news · TYB IGRCC",
+      "description": "Results, induction days and course notices from TYB IGRCC."
+    },
+    "eyebrow": "",
+    "headingA": "News from",
+    "headingB": "the fairway.",
+    "intro": "Results, induction days and course notices.",
+    "empty": "No news has been published yet.",
+    "readMore": "Read the story",
+    "back": "All club news",
+    "previewNotice": "Showing published news for local preview. Connect the club backend for live updates.",
+    "previewArticleNotice": "This is a published article included for local preview. Connect the club backend for live news.",
+    "previewPost": {
+      "title": "On arrival: show your QR code to the Starter",
+      "summary": "Your payment confirmation (QR code) is your check-in. Show it at the Starter's desk before you tee off.",
+      "body": "Dear TYB Members,\n\nBefore your round, open Bookings in the TYB app and show your payment confirmation QR code at the Starter’s desk. The Starter will scan it to complete your check-in.\n\nCheck-in opens one hour before your tee time. Keep your phone charged, or save a screenshot of the QR code before you arrive.\n\nNew to the app? Use the quick guide in the app to get started.\n\nThank you, and enjoy your round. TYB-IGRCC Management",
+      "category": "general",
+      "imageUrl": "https://api.tybigrcc.ng/s3/public/61eb96e1f22a4a249328637d4ec64fbd.jpg",
+      "publishedAt": "2026-10-13T04:34:29.905Z"
+    }
+  },
+  "media": [
+    {
+      "id": "sunrise-cypress",
+      "file": "sunrise-cypress.jpg",
+      "alt": "Sun through trees at dawn",
+      "kind": "photo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "aerial-green",
+      "file": "aerial-green.jpg",
+      "alt": "Aerial of a green and bunker",
+      "kind": "photo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "pond-fairway",
+      "file": "pond-fairway.jpg",
+      "alt": "Sunlit fairway and pond",
+      "kind": "photo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "long-shadows",
+      "file": "long-shadows.jpg",
+      "alt": "Trees casting long shadows",
+      "kind": "photo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "dusk-flag",
+      "file": "dusk-flag.jpg",
+      "alt": "Golfer at the flag, dusk",
+      "kind": "photo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "club-sunset",
+      "file": "club-sunset.jpg",
+      "alt": "Club head at sunset",
+      "kind": "photo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "bunker-shot",
+      "file": "bunker-shot.jpg",
+      "alt": "Bunker shot",
+      "kind": "photo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "red-trousers",
+      "file": "red-trousers.jpg",
+      "alt": "Golfer under blue sky",
+      "kind": "photo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "mountain-tee",
+      "file": "mountain-tee.jpg",
+      "alt": "Tee shot toward the mountains",
+      "kind": "photo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "caddie-dunes",
+      "file": "caddie-dunes.jpg",
+      "alt": "Caddie and bag in tall grass",
+      "kind": "photo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "walking-bags",
+      "file": "walking-bags.jpg",
+      "alt": "Players walking with bags",
+      "kind": "photo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "caddies-lounge",
+      "file": "caddies-lounge.jpg",
+      "alt": "The caddies' lounge at TYB IGRCC",
+      "kind": "photo",
+      "added": "9 Dec 2026"
+    },
+    {
+      "id": "misty-swing",
+      "file": "misty-swing.jpg",
+      "alt": "Misty morning swing",
+      "kind": "photo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "aerial-course",
+      "file": "aerial-course.jpg",
+      "alt": "Aerial of the course",
+      "kind": "photo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "crest",
+      "file": "crest.png",
+      "alt": "TYB IGRCC crest",
+      "kind": "logo",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "app-ios-home",
+      "file": "app-ios-home.jpg",
+      "alt": "The TYB IGRCC app on iPhone, home screen",
+      "kind": "app",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "app-ios-book",
+      "file": "app-ios-book.jpg",
+      "alt": "The TYB IGRCC app on iPhone, booking a tee time",
+      "kind": "app",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "app-android-home",
+      "file": "app-android-home.jpg",
+      "alt": "The TYB IGRCC app on Android, home screen",
+      "kind": "app",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "app-android-book",
+      "file": "app-android-book.jpg",
+      "alt": "The TYB IGRCC app on Android, booking a tee time",
+      "kind": "app",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "app-video-poster",
+      "file": "app-video-poster.jpg",
+      "alt": "Booking a tee time from the phone, video still",
+      "kind": "app",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "app-video",
+      "file": "app-video.mp4",
+      "alt": "Booking a tee time from the phone",
+      "kind": "video",
+      "added": "7 Nov 2026"
+    },
+    {
+      "id": "buratai-portrait",
+      "file": "ebe920e4-f089-4090-a603-cc3afd178788-49a88888-8030-20143b.jpg",
+      "alt": "H.E. Lt. Gen. Tukur Yusufu Buratai (Rtd.), CFR",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-01",
+      "file": "tyb-event-01.jpg",
+      "alt": "TYB IGRCC event photograph 01",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-02",
+      "file": "tyb-event-02.jpg",
+      "alt": "TYB IGRCC event photograph 02",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-03",
+      "file": "tyb-event-03.jpg",
+      "alt": "TYB IGRCC event photograph 03",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-04",
+      "file": "tyb-event-04.jpg",
+      "alt": "TYB IGRCC event photograph 04",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-05",
+      "file": "tyb-event-05.jpg",
+      "alt": "TYB IGRCC event photograph 05",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-06",
+      "file": "tyb-event-06.jpg",
+      "alt": "TYB IGRCC event photograph 06",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-07",
+      "file": "tyb-event-07.jpg",
+      "alt": "TYB IGRCC event photograph 07",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-08",
+      "file": "tyb-event-08.jpg",
+      "alt": "TYB IGRCC event photograph 08",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-09",
+      "file": "tyb-event-09.jpg",
+      "alt": "TYB IGRCC event photograph 09",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-10",
+      "file": "tyb-event-10.jpg",
+      "alt": "TYB IGRCC event photograph 10",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-11",
+      "file": "tyb-event-11.jpg",
+      "alt": "TYB IGRCC event photograph 11",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-12",
+      "file": "tyb-event-12.jpg",
+      "alt": "TYB IGRCC event photograph 12",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-13",
+      "file": "tyb-event-13.jpg",
+      "alt": "TYB IGRCC event photograph 13",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-14",
+      "file": "tyb-event-14.jpg",
+      "alt": "TYB IGRCC event photograph 14",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-15",
+      "file": "tyb-event-15.jpg",
+      "alt": "TYB IGRCC event photograph 15",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-16",
+      "file": "tyb-event-16.jpg",
+      "alt": "TYB IGRCC event photograph 16",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-17",
+      "file": "tyb-event-17.jpg",
+      "alt": "TYB IGRCC event photograph 17",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-18",
+      "file": "tyb-event-18.jpg",
+      "alt": "TYB IGRCC event photograph 18",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-19",
+      "file": "tyb-event-19.jpg",
+      "alt": "TYB IGRCC event photograph 19",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-20",
+      "file": "tyb-event-20.jpg",
+      "alt": "TYB IGRCC event photograph 20",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-21",
+      "file": "tyb-event-21.jpg",
+      "alt": "TYB IGRCC event photograph 21",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-22",
+      "file": "tyb-event-22.jpg",
+      "alt": "TYB IGRCC event photograph 22",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-23",
+      "file": "tyb-event-23.jpg",
+      "alt": "TYB IGRCC event photograph 23",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-24",
+      "file": "tyb-event-24.jpg",
+      "alt": "TYB IGRCC event photograph 24",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-25",
+      "file": "tyb-event-25.jpg",
+      "alt": "TYB IGRCC event photograph 25",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-26",
+      "file": "tyb-event-26.jpg",
+      "alt": "TYB IGRCC event photograph 26",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-27",
+      "file": "tyb-event-27.jpg",
+      "alt": "TYB IGRCC event photograph 27",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-28",
+      "file": "tyb-event-28.jpg",
+      "alt": "TYB IGRCC event photograph 28",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-29",
+      "file": "tyb-event-29.jpg",
+      "alt": "TYB IGRCC event photograph 29",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-30",
+      "file": "tyb-event-30.jpg",
+      "alt": "TYB IGRCC event photograph 30",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-31",
+      "file": "tyb-event-31.jpg",
+      "alt": "TYB IGRCC event photograph 31",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-32",
+      "file": "tyb-event-32.jpg",
+      "alt": "TYB IGRCC event photograph 32",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-33",
+      "file": "tyb-event-33.jpg",
+      "alt": "TYB IGRCC event photograph 33",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-34",
+      "file": "tyb-event-34.jpg",
+      "alt": "TYB IGRCC event photograph 34",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-35",
+      "file": "tyb-event-35.jpg",
+      "alt": "TYB IGRCC event photograph 35",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-36",
+      "file": "tyb-event-36.jpg",
+      "alt": "TYB IGRCC event photograph 36",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-37",
+      "file": "tyb-event-37.jpg",
+      "alt": "TYB IGRCC event photograph 37",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-38",
+      "file": "tyb-event-38.jpg",
+      "alt": "TYB IGRCC event photograph 38",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-39",
+      "file": "tyb-event-39.jpg",
+      "alt": "TYB IGRCC event photograph 39",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    },
+    {
+      "id": "tyb-event-40",
+      "file": "tyb-event-40.jpg",
+      "alt": "TYB IGRCC event photograph 40",
+      "kind": "photo",
+      "added": "8 Dec 2026"
+    }
+  ]
+}

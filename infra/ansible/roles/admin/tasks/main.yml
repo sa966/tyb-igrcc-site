@@ -1,0 +1,90 @@
+---
+# Admin console (Next.js). Built on the operator machine from git at tyb_ref
+# (prod has 1GB RAM and can't build it), shipped with docker save/load, then
+# started with the compose file in apps/management/infra/<env>.
+
+- name: Commit to build
+  command: git -C {{ monorepo_local }} rev-parse --short=8 {{ tyb_ref }}
+  delegate_to: localhost
+  become: false
+  register: admin_commit
+  changed_when: false
+
+# A dry run (--check) stops here: nothing below can be simulated.
+- name: Build the image locally
+  delegate_to: localhost
+  become: false
+  when: not ansible_check_mode
+  vars:
+    env_file: "apps/management/infra/{{ tyb_env }}/.env.{{ tyb_env }}"
+    image: "{{ tyb_env }}-app:{{ admin_commit.stdout }}"
+  block:
+    - name: Workspace
+      tempfile:
+        state: directory
+        suffix: tyb-admin
+      register: admin_ws
+
+    - name: Source at the commit
+      shell: git -C {{ monorepo_local }} archive {{ admin_commit.stdout }} apps/management | tar -x -C {{ admin_ws.path }}
+      changed_when: true
+
+    - name: Build env file
+      copy:
+        content: "{{ vault_repo_files[env_file] }}"
+        dest: "{{ admin_ws.path }}/{{ env_file }}"
+        mode: "0600"
+      no_log: true
+
+    - name: docker build + save
+      # Build args are the NEXT_PUBLIC_* lines of the env file (read here so
+      # their values, which include the repository access code, never reach the log).
+      shell: |
+        set -e
+        cd {{ admin_ws.path }}/apps/management
+        ARGS=()
+        while IFS='=' read -r k v; do ARGS+=(--build-arg "$k=$v"); done < <(
+          grep -E '^NEXT_PUBLIC_[A-Z_]+=' infra/{{ tyb_env }}/.env.{{ tyb_env }} |
+          sed -E "s/^([A-Z_]+)=[\"']?([^\"']*)[\"']?$/\1=\2/")
+        docker build -q -f infra/{{ tyb_env }}/Dockerfile "${ARGS[@]}" -t {{ image }} . >/dev/null
+        docker save {{ image }} | gzip > {{ admin_ws.path }}/admin.tgz
+      args:
+        executable: /bin/bash
+      changed_when: true
+
+- name: Ship the image
+  when: not ansible_check_mode
+  copy:
+    src: "{{ admin_ws.path }}/admin.tgz"
+    dest: /tmp/tyb-admin.tgz
+    mode: "0600"
+
+- name: Remove the local workspace
+  when: not ansible_check_mode
+  file:
+    path: "{{ admin_ws.path }}"
+    state: absent
+  delegate_to: localhost
+  become: false
+
+- name: Load, tag and start
+  when: not ansible_check_mode
+  shell: |
+    set -e
+    gunzip -c /tmp/tyb-admin.tgz | docker load -q >/dev/null
+    rm /tmp/tyb-admin.tgz
+    docker tag {{ tyb_env }}-app:{{ admin_commit.stdout }} {{ tyb_env }}-app:latest
+    cd {{ tyb_dir }}/apps/management/infra/{{ tyb_env }}
+    docker compose -p {{ admin_project }} up -d --no-build app
+  args:
+    executable: /bin/bash
+  changed_when: true
+
+- name: Admin answers
+  when: not ansible_check_mode
+  uri:
+    url: "http://127.0.0.1:{{ admin_port }}/login"
+  register: admin_ping
+  retries: 30
+  delay: 5
+  until: admin_ping.status == 200

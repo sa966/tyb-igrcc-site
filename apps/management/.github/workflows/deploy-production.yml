@@ -1,0 +1,109 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  deploy:
+    name: Deploy to Production Server
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run linter
+        run: pnpm run lint
+        continue-on-error: true
+
+      - name: Build application
+        run: pnpm run build
+        continue-on-error: true
+
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+
+      - name: Add server to known hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H ${{ secrets.PROD_SERVER_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy to production server
+        env:
+          SERVER_USER: ${{ secrets.PROD_SERVER_USER }}
+          SERVER_HOST: ${{ secrets.PROD_SERVER_HOST }}
+          SERVER_PATH: ${{ secrets.PROD_SERVER_PATH }}
+          PROD_ENV_CONTENT: ${{ secrets.PROD_ENV_CONTENT }}
+        run: |
+          ssh -o StrictHostKeyChecking=no ${SERVER_USER}@${SERVER_HOST} "PROD_ENV_CONTENT='$(echo "$PROD_ENV_CONTENT" | sed "s/'/'\\\\''/g")' bash -s" << 'ENDSSH'
+            set -e
+            cd ~/tyb-management
+            
+            echo "🔄 Pulling latest code from repository..."
+            git fetch origin
+            git checkout main || git checkout master
+            git pull origin main || git pull origin master
+            
+            echo "📝 Creating environment files..."
+            cd infra/prod
+            
+            # Create .env file from secret (content passed via environment variable)
+            echo "$PROD_ENV_CONTENT" > .env
+            
+            # Create .env.prod file (same content for reference)
+            cp .env .env.prod || true
+            
+            echo "🚀 Starting production deployment..."
+            
+            # Stop existing containers
+            docker-compose down || true
+            
+            # Build and start containers
+            docker-compose up -d --build
+            
+            echo "⏳ Waiting for container to be ready..."
+            sleep 10
+            
+            # Verify deployment
+            if docker ps | grep -q "tyb-prod-management"; then
+              echo "✅ Production deployment successful!"
+              docker ps | grep tyb-prod-management
+            else
+              echo "❌ Deployment failed! Container is not running."
+              docker-compose logs
+              exit 1
+            fi
+          ENDSSH
+
+      - name: Deployment status
+        if: success()
+        run: |
+          echo "✅ Production deployment completed successfully!"
+          echo "🌐 Application should be available on port 3009"
+
+      - name: Deployment failed
+        if: failure()
+        run: |
+          echo "❌ Production deployment failed!"
+          echo "Check the logs above for details"
+

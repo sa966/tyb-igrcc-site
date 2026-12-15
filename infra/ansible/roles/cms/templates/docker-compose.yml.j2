@@ -1,0 +1,20 @@
+# {{ ansible_managed }}
+services:
+  site:
+    image: {{ tyb_env }}-site:latest
+    container_name: tyb-{{ tyb_env }}-site
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:{{ site_port }}:3100"
+    volumes:
+      - "{{ site_dir }}/data:/data"
+    environment:
+      - NODE_OPTIONS=--max-old-space-size=150
+    mem_limit: 256m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3100/cms/login"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

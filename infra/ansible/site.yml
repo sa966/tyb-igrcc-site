@@ -1,0 +1,22 @@
+---
+# A fresh server end to end: OS, docker, nginx, API stack, admin, backups.
+# make site ENV=prod   (staging: only TYB's nginx file + containers; shared server)
+- name: TYB server
+  hosts: "{{ target | default('prod') }}"
+  become: true
+  roles:
+    - role: base
+      when: manage_host
+    - role: docker
+      when: manage_host
+    - role: nginx
+    - role: app
+      vars:
+        app_mode: fresh
+    - role: admin
+    - role: cms
+      when: site_enabled
+    - role: backups
+      when: backups_enabled
+
+- import_playbook: smoke.yml

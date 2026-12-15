@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% block title %}{{ subject }}{% endblock %}
+{% block preheader %}{{ preheader }}{% endblock %}
+{% block heading %}{{ heading or subject }}{% endblock %}
+{% block content %}
+{% if greeting_name %}{{ ui.p("Hi " ~ greeting_name ~ ",") }}{% endif %}
+{% for section in sections %}
+{% if section.title %}<p style="margin:8px 0 6px 0; font-size:12px; line-height:16px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#8a8172;">{{ section.title }}</p>{% endif %}
+{% for para in section.body.split("\n\n") if para | trim %}
+<p style="margin:0 0 16px 0; font-size:15px; line-height:24px; color:#3f3b36;">{{ para | trim | replace("\n", "<br>" | safe) }}</p>
+{% endfor %}
+{% endfor %}
+{% if button %}{{ ui.button(button.url, button.label) }}{% endif %}
+{% if note %}{{ ui.p(note, muted=true) }}{% endif %}
+{{ ui.signoff() }}
+{% endblock %}

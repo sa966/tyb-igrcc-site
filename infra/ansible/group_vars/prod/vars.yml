@@ -1,0 +1,35 @@
+---
+tyb_env: prod
+tyb_dir: /opt/tyb
+tyb_checkout: github # clone with the deploy key
+manage_host: true # base + docker roles (the server is TYB's alone)
+tyb_hostnames: [api, admin, repository, starter, scoreboard]
+api_root_redirect: true # api.<zone>/ opens the admin
+zone_root_redirect: true # <zone> and www.<zone> redirect to the admin
+api_port: 3800
+minio_port: 7110
+admin_port: 3009
+admin_project: prod
+# Prod's nginx/TLS is hand-managed (manual Let's Encrypt), and the ansible nginx
+# role was never applied here, so /etc/ssl/tyb and its certs don't exist. The cms
+# role writes a site vhost referencing those certs and fails `nginx -t`. Keep the
+# site/CMS role off on prod until a deliberate website-on-prod cutover provisions
+# the nginx role + certs. Staging keeps the all.yml default (site_enabled: true).
+site_enabled: false
+site_hostname: cms
+site_port: 3010
+site_project: prod-site
+site_api_base_url: https://api.tybigrcc.ng/api/v1
+site_scoreboard_url: https://scoreboard.tybigrcc.ng
+site_admin_url: https://admin.tybigrcc.ng
+site_tls_cert: "{{ '/etc/ssl/tyb/origin.pem' if use_origin_cert else '/etc/ssl/tyb/legacy-fullchain.pem' }}"
+site_tls_key: "{{ '/etc/ssl/tyb/origin.key' if use_origin_cert else '/etc/ssl/tyb/legacy-privkey.pem' }}"
+nginx_conf_name: tybgolfclub.aiq.ng.conf # replaced in place
+nginx_exclusive: true
+# Old domain: still serves the API, files and app links; web pages 302 to the new hosts.
+# Set legacy_domain: "" to retire it (and remove its Let's Encrypt cert from the vault).
+legacy_domain: tybgolfclub.aiq.ng
+legacy_redirects: true
+backups_enabled: true
+backup_dir: /opt/tyb/backups
+backup_retention_days: 14

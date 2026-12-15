@@ -1,0 +1,170 @@
+---
+# Website and CMS (Next.js, apps/site) at https://{{ site_fqdn }}. Built on the
+# operator machine from git at tyb_ref (like the admin), shipped with docker
+# save/load, run with a small compose file. Its content, uploads and form
+# submissions live in {{ site_dir }}/data, which survives every deploy.
+
+- name: Commit to build
+  command: git -C {{ monorepo_local }} rev-parse --short=8 {{ tyb_ref }}
+  delegate_to: localhost
+  become: false
+  register: site_commit
+  changed_when: false
+
+# A dry run (--check) skips the build and the start: nothing there can be simulated.
+- name: Build the image locally
+  delegate_to: localhost
+  become: false
+  when: not ansible_check_mode
+  vars:
+    image: "{{ tyb_env }}-site:{{ site_commit.stdout }}"
+  block:
+    - name: Workspace
+      tempfile:
+        state: directory
+        suffix: tyb-site
+      register: site_ws
+
+    - name: Source at the commit
+      shell: git -C {{ monorepo_local }} archive {{ site_commit.stdout }} apps/site | tar -x -C {{ site_ws.path }}
+      changed_when: true
+
+    - name: docker build + save
+      shell: |
+        set -e
+        cd {{ site_ws.path }}/apps/site
+        docker build -q -t {{ image }} . >/dev/null
+        docker save {{ image }} | gzip > {{ site_ws.path }}/site.tgz
+      args:
+        executable: /bin/bash
+      changed_when: true
+
+- name: Folders (the container runs as uid 1000)
+  file:
+    path: "{{ item }}"
+    state: directory
+    owner: "1000"
+    group: "1000"
+    mode: "0750"
+  loop:
+    - "{{ site_dir }}"
+    - "{{ site_dir }}/data"
+
+# Production starts with no sample rows: an empty submissions file.
+- name: Empty submissions file on first run
+  copy:
+    content: "{}\n"
+    dest: "{{ site_dir }}/data/submissions.json"
+    owner: "1000"
+    group: "1000"
+    mode: "0600"
+    force: false
+
+- name: Environment file
+  template:
+    src: site.env.j2
+    dest: "{{ site_dir }}/.env"
+    mode: "0600"
+  no_log: true
+
+- name: Compose file
+  template:
+    src: docker-compose.yml.j2
+    dest: "{{ site_dir }}/docker-compose.yml"
+    mode: "0644"
+
+# nginx: this file is the only thing the role changes there. It is tested
+# before nginx reloads; a failed test removes it again and stops the run.
+- name: nginx site for the website and CMS
+  block:
+    - name: Site file
+      template:
+        src: nginx-site.conf.j2
+        dest: "/etc/nginx/conf.d/tyb-{{ tyb_env }}-site.conf"
+        mode: "0644"
+      register: site_nginx
+    - name: Test nginx
+      command: nginx -t
+      changed_when: false
+    - name: Reload nginx
+      service:
+        name: nginx
+        state: reloaded
+      when: site_nginx is changed
+  rescue:
+    - name: Remove the site file (it failed the nginx test)
+      file:
+        path: "/etc/nginx/conf.d/tyb-{{ tyb_env }}-site.conf"
+        state: absent
+      when: not ansible_check_mode
+    - name: Stop
+      fail:
+        msg: "nginx rejected the website and CMS site file; it was removed and nginx was left as it was."
+
+# An extra hostname for the admin (staging: stg-admin). It is appended to the
+# server_name lines of TYB's own nginx file; nothing else in that file changes.
+- name: Extra admin hostname
+  when: admin_alias_fqdn is defined
+  block:
+    - name: Add it to server_name
+      replace:
+        path: "/etc/nginx/conf.d/{{ nginx_conf_name }}"
+        regexp: '^(\s*server_name\s+(?![^;]*\b{{ admin_alias_fqdn | regex_escape }}\b)[^;]*?)\s*;'
+        replace: '\1 {{ admin_alias_fqdn }};'
+        backup: true
+      register: admin_alias_edit
+    - name: Test nginx
+      command: nginx -t
+      changed_when: false
+    - name: Reload nginx
+      service:
+        name: nginx
+        state: reloaded
+      when: admin_alias_edit is changed
+  rescue:
+    - name: Restore the nginx file
+      copy:
+        src: "{{ admin_alias_edit.backup_file }}"
+        dest: "/etc/nginx/conf.d/{{ nginx_conf_name }}"
+        remote_src: true
+      when: admin_alias_edit.backup_file is defined and not ansible_check_mode
+    - name: Stop
+      fail:
+        msg: "nginx rejected the extra admin hostname; the file was restored."
+
+- name: Ship the image
+  when: not ansible_check_mode
+  copy:
+    src: "{{ site_ws.path }}/site.tgz"
+    dest: /tmp/tyb-site.tgz
+    mode: "0600"
+
+- name: Remove the local workspace
+  when: not ansible_check_mode
+  file:
+    path: "{{ site_ws.path }}"
+    state: absent
+  delegate_to: localhost
+  become: false
+
+- name: Load, tag and start
+  when: not ansible_check_mode
+  shell: |
+    set -e
+    gunzip -c /tmp/tyb-site.tgz | docker load -q >/dev/null
+    rm /tmp/tyb-site.tgz
+    docker tag {{ tyb_env }}-site:{{ site_commit.stdout }} {{ tyb_env }}-site:latest
+    cd {{ site_dir }}
+    docker compose -p {{ site_project }} up -d --no-build site
+  args:
+    executable: /bin/bash
+  changed_when: true
+
+- name: Site answers
+  when: not ansible_check_mode
+  uri:
+    url: "http://127.0.0.1:{{ site_port }}/cms/login"
+  register: site_ping
+  retries: 30
+  delay: 5
+  until: site_ping.status == 200

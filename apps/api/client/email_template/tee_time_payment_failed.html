@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% set status = "Failed" if (payment_status or "Failed") | lower in ("paid", "success", "successful", "completed", "confirmed") else (payment_status or "Failed") %}
+{% block title %}Your tee time payment didn't go through · {{ product_name }}{% endblock %}
+{% block preheader %}We couldn't complete your payment{% if payment_amount %} of {{ payment_amount }}{% endif %}, so your tee time isn't booked yet.{% endblock %}
+{% block eyebrow %}Payment unsuccessful{% endblock %}
+{% block heading %}Your payment didn't go through{% endblock %}
+{% block content %}
+{{ ui.p("Hi " ~ (first_name or "there") ~ ", we couldn't complete the payment for your tee time, so the booking hasn't been confirmed.") }}
+{{ ui.details([("Amount", payment_amount), ("Reference", payment_reference), ("Status", status)]) }}
+{{ ui.notice("No money has been taken for this booking. If your account was debited, your bank will reverse the charge automatically.", "info") }}
+{{ ui.p("To book, please try again in the " ~ product_name ~ " app. If it keeps failing, contact the club and quote the reference above.") }}
+{% set link = app_url("/player/book") %}{% if link %}
+{{ ui.button(link, "Try again") }}
+{% endif %}
+{{ ui.signoff() }}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% set ok = (payment_status or "Successful") | lower in ("paid", "success", "successful", "confirmed", "completed") %}
+{% block title %}Receipt for your wallet top-up · {{ product_name }}{% endblock %}
+{% block preheader %}{% if payment_amount %}{{ payment_amount }} added to your wallet.{% else %}Your wallet top-up was successful.{% endif %}{% if new_balance %} New balance: {{ new_balance }}.{% endif %}{% endblock %}
+{% block eyebrow %}Wallet receipt{% endblock %}
+{% block heading %}Your wallet has been topped up{% endblock %}
+{% block content %}
+{{ ui.p("Hi " ~ (first_name or "there") ~ ", thanks for topping up your " ~ product_name ~ " wallet. This email is your receipt.") }}
+{{ ui.receipt(
+    number=(payment_reference or "Wallet top-up"),
+    date=payment_date,
+    items=[("Wallet top-up", payment_amount or "-")],
+    total=(payment_amount or "-"),
+    status=(payment_status or "Successful"),
+    status_tone=("success" if ok else "warning"),
+    meta=[("Payment method", payment_method), ("Reference", payment_reference), ("New wallet balance", new_balance)]
+) }}
+{{ ui.p("You can use your wallet balance to pay for tee times and green fees in the app, under Wallet.") }}
+{{ ui.p("Didn't make this payment? Contact the club straight away using the details below.", muted=true) }}
+{% set link = app_url("/player/transactions") %}{% if link %}
+{{ ui.button(link, "View wallet") }}
+{% endif %}
+{{ ui.signoff() }}
+{% endblock %}

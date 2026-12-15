@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% block title %}Your {{ product_name }} account is ready{% endblock %}
+{% block preheader %}The club has set up your {{ product_name }} account. Sign in with the temporary password inside, then change it.{% endblock %}
+{% block eyebrow %}New account{% endblock %}
+{% block heading %}Your account is ready{% endblock %}
+{% block content %}
+{{ ui.p("Hi " ~ (first_name or "there") ~ ", the club has created a " ~ product_name ~ " account for you. Here are your sign-in details.") }}
+{{ ui.details([("Username", username), ("Email", email)]) }}
+{% if password %}
+{{ ui.code(password, "Temporary password") }}
+{{ ui.notice("For your security, change this password as soon as you first sign in. Never share it with anyone.", "warning") }}
+{% endif %}
+{% set link = app_url("/login") %}{% if link %}
+{{ ui.button(link, "Open TYB Golf") }}
+{% endif %}
+{{ ui.p("Once you're in, you can book tee times, pay green fees and keep track of your rounds.") }}
+{{ ui.p("Didn't expect this email? Contact the club using the details below.", muted=true) }}
+{{ ui.signoff() }}
+{% endblock %}

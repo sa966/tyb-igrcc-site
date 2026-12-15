@@ -1,0 +1,14 @@
+packages:
+  - "."
+
+onlyBuiltDependencies:
+  - sharp
+  - unrs-resolver
+  - esbuild
+
+# Keep TipTap's optional menu extensions on the same pinned release as
+# @tiptap/core/@tiptap/pm (they peer-depend on the exact version).
+overrides:
+  "postcss>source-map-js": "1.2.2"
+  "@tiptap/extension-bubble-menu": "3.31.3"
+  "@tiptap/extension-floating-menu": "3.31.3"

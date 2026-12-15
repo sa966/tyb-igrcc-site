@@ -1,0 +1,10 @@
+TYB galary pictures/
+apps/api/
+apps/management/
+apps/mobile/
+packages/
+infra/
+docs/
+.github/
+scripts/
+patches/

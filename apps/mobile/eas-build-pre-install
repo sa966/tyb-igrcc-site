@@ -1,0 +1,8 @@
+#!/bin/bash
+# EAS image ships CocoaPods 1.16.2 (xcodeproj 1.27.0), which cannot parse the
+# objectVersion 70 format. The ios/ project is pinned to objectVersion 56, so
+# pod install works with the image default. Upgrade CocoaPods when possible so
+# the 1.17.0 Podfile.lock matches; never fail the build here.
+if [[ "$EAS_BUILD_PLATFORM" == "ios" ]]; then
+  gem install cocoapods -v 1.17.0 --no-document >/dev/null 2>&1 || echo "WARN: cocoapods upgrade skipped; using image default"
+fi

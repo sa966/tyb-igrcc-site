@@ -1,0 +1,139 @@
+.golf-masthead {
+  overflow: hidden;
+  border-radius: 1.1rem;
+  border: 1px solid var(--admin-line);
+  background: var(--admin-paper);
+}
+.golf-masthead-cover {
+  display: flex;
+  align-items: end;
+  min-height: clamp(7rem, 12vw, 9.4rem);
+  padding: clamp(1.15rem, 3vw, 2.25rem);
+  color: #fcfbf0;
+  background:
+    linear-gradient(90deg, #12362a 9%, #12362a 35%, #12362a35 100%),
+    url("/images/golf-course.webp") right 54% / max(62%, 520px) auto no-repeat,
+    #12362a;
+}
+.golf-masthead-name {
+  font-family: var(--admin-serif);
+  font-size: clamp(2.15rem, 5.6vw, 4.2rem);
+  line-height: .98;
+  letter-spacing: -.048em;
+}
+.golf-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding: .6rem clamp(.55rem, 2.5vw, 1.15rem);
+}
+.golf-sections, .golf-section-views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+}
+.golf-sections a, .golf-section-views a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.65rem;
+  padding: .4rem .75rem;
+  border-radius: .5rem;
+  color: var(--admin-detail);
+  font-size: .84rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.golf-sections a svg { width: 1rem; height: 1rem; }
+.golf-sections a:hover, .golf-section-views a:hover { background: var(--admin-soft); }
+.golf-sections a[aria-current] { color: var(--admin-fairway); background: var(--admin-sage); }
+.golf-section-views a[aria-current] {
+  color: var(--admin-fairway);
+  text-decoration: underline;
+  text-underline-offset: .38rem;
+  text-decoration-thickness: 2px;
+}
+.golf-navigation a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.golf-arrivals { min-width: 0; overflow: hidden; }
+.golf-arrivals-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .65rem;
+  padding: 1rem 1.15rem .8rem;
+}
+.golf-arrivals-header time { color: var(--admin-detail); font-size: .79rem; }
+.golf-arrivals-columns, .golf-arrival {
+  --admin-arrival-columns: 6.3rem minmax(0, 1.5fr) minmax(9rem, 1fr) 8.5rem;
+  grid-template-columns: var(--admin-arrival-columns);
+  column-gap: .85rem;
+  padding-inline: 1.15rem;
+}
+.golf-arrivals-columns {
+  display: grid;
+  border-block: 1px solid var(--admin-line);
+  color: var(--admin-detail);
+  padding-block: .6rem;
+  font-size: .72rem;
+  font-weight: 650;
+}
+.golf-arrival { display: grid; align-items: start; padding-block: .85rem; row-gap: .5rem; }
+.golf-arrival:hover, .golf-arrival:focus-within { background: var(--admin-soft); }
+.golf-arrival-time {
+  font-size: 1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--admin-fairway);
+}
+.golf-arrival-action { justify-content: flex-end; }
+.golf-capacity { display: grid; gap: .32rem; width: 7.5rem; }
+.golf-capacity meter { width: 100%; height: .32rem; accent-color: var(--admin-fairway); }
+.golf-capacity meter::-webkit-meter-bar { border: 0; border-radius: 10px; background: var(--admin-sage); }
+.golf-capacity meter::-webkit-meter-optimum-value { border-radius: 10px; background: var(--admin-fairway); }
+
+@media (max-width: 47rem) {
+  .golf-masthead-cover { background-size: 100% 100%, 90% auto, auto; }
+  .golf-sections a, .golf-section-views a { min-height: 2.45rem; padding-inline: .5rem; gap: .35rem; }
+  .golf-arrivals-columns { display: none; }
+  .golf-arrival { grid-template-columns: 4.8rem minmax(0, 1fr); column-gap: .6rem; }
+  .golf-arrival-status, .golf-arrival-action { grid-column: 2; }
+  .golf-arrival-action { justify-content: flex-start; }
+  .golf-arrivals-header, .golf-arrival { padding-inline: .85rem; }
+}
+@media print {
+}
+
+.golf-sheet-controls, .golf-sheet-day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.golf-sheet-controls { justify-content: space-between; }
+.golf-sheet-day input {
+  min-height: 2.35rem;
+  border: 1px solid var(--admin-line);
+  border-radius: .45rem;
+  background: var(--admin-paper);
+  padding-inline: .7rem;
+  color: var(--admin-ink);
+  font-size: .84rem;
+}
+.golf-sheet-day input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.golf-tee-sheet .golf-capacity span:last-child { color: var(--admin-detail); }
+@media (max-width: 37rem) {
+  .golf-tee-sheet :is(th, td):has(.golf-tee-prices) { display: none; }
+  .golf-tee-sheet :is(th, td) { padding-inline: .5rem; }
+  .golf-tee-sheet .golf-capacity { width: 5.6rem; font-size: .75rem; }
+}

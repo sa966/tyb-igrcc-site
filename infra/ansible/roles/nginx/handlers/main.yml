@@ -1,0 +1,6 @@
+---
+# nginx keeps serving its loaded config if the new one fails the test.
+- name: reload nginx
+  shell: nginx -t && systemctl reload nginx
+  args:
+    executable: /bin/bash

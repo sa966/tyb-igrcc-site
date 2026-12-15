@@ -1,0 +1,37 @@
+# Local dev-only runtime data (Docker-managed, unreadable by the EAS archiver
+# — apps/api/data/dev/postgres is owned by the postgres container's uid and
+# must stay 0700 or the database refuses to start, so it can't be chmod'd
+# readable instead).
+apps/api/data/
+apps/api/storage/
+apps/api/.venv/
+
+# Local native build outputs/caches — EAS builds from source in the cloud
+# and regenerates these; shipping them just bloats the upload. The top-level
+# android/build/ (not just android/app/build/) matters more than it looks:
+# it's where the RN Gradle plugin caches its generated autolinking config
+# (android/build/generated/autolinking/autolinking.json), which bakes in
+# this machine's absolute node_modules paths — uploaded as-is, EAS's cloud
+# Gradle run was trusting that stale cache instead of regenerating it,
+# pointing every native module at a path that only exists on this Mac.
+apps/mobile/android/build/
+apps/mobile/android/app/build/
+apps/mobile/android/wear/build/
+apps/mobile/android/wear/.gradle/
+apps/mobile/android/wear/local.properties
+apps/mobile/android/.gradle/
+apps/mobile/android/.cxx/
+apps/mobile/android/local.properties
+apps/mobile/ios/Pods/
+apps/mobile/ios/build/
+
+# Installed / generated folders: the cloud build installs dependencies itself.
+# (With an .easignore present .gitignore is not applied, so these were being
+# uploaded: a 2 GB archive.)
+**/node_modules/
+**/.next/
+**/.turbo/
+infra/backups/
+apps/mobile/dist/
+app-captures/
+tyb-plugin/

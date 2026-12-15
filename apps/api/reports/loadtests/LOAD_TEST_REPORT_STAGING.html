@@ -1,0 +1,104 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GolfApp Staging Load Test Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #111; }
+    h1,h2 { margin-bottom: 8px; }
+    .meta { color: #444; margin-bottom: 18px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
+    th { background: #f5f5f5; }
+    .ok { color: #0a7f2e; font-weight: 700; }
+    .warn { color: #b26a00; font-weight: 700; }
+    .bad { color: #b00020; font-weight: 700; }
+    code { background: #f3f3f3; padding: 2px 4px; }
+  </style>
+</head>
+<body>
+  <h1>GolfApp Staging Load Test Report</h1>
+  <div class="meta">
+    <div><strong>Base URL:</strong> <code>https://staging.tybgolfclub.aiq.ng/api/v1</code></div>
+    <div><strong>Generated:</strong> 2026-05-11T02:18:35.769Z</div>
+    <div><strong>Scenario:</strong> ramping-vus (0→10→25→40→0 over 4 minutes 30 seconds)</div>
+  </div>
+
+  <h2>Overall Metrics</h2>
+  <table>
+    <tr><th>Metric</th><th>Value</th></tr>
+    <tr><td>Total Requests</td><td>1625</td></tr>
+    <tr><td>HTTP Failure Rate</td><td>4.43%</td></tr>
+    <tr><td>Avg Response Time</td><td>3113.07 ms</td></tr>
+    <tr><td>P90 Response Time</td><td>992.22 ms</td></tr>
+    <tr><td>P95 Response Time</td><td>2842.38 ms</td></tr>
+    <tr><td>P99 Response Time</td><td>60000.87 ms</td></tr>
+    <tr><td>Request Rate</td><td>5.42 req/s</td></tr>
+  </table>
+
+  <h2>Per-Endpoint Metrics</h2>
+  <table>
+    <tr>
+      <th>Endpoint</th><th>Requests</th><th>Avg</th><th>P90</th><th>P95</th><th>P99</th><th>Failure Rate</th>
+    </tr>
+    
+    <tr>
+      <td>GET /ping/</td>
+      <td>n/a</td>
+      <td>4619.85 ms</td>
+      <td>273.77 ms</td>
+      <td>59522.39 ms</td>
+      <td>60000.92 ms</td>
+      <td>7.35%</td>
+    </tr>
+  
+    
+    <tr>
+      <td>POST /auth/login/ (invalid creds)</td>
+      <td>n/a</td>
+      <td>3774.74 ms</td>
+      <td>499.39 ms</td>
+      <td>60000.21 ms</td>
+      <td>60001.12 ms</td>
+      <td>5.81%</td>
+    </tr>
+  
+    
+    <tr>
+      <td>GET /memberships/golfers/ranked/</td>
+      <td>n/a</td>
+      <td>2110.72 ms</td>
+      <td>453.09 ms</td>
+      <td>632.84 ms</td>
+      <td>60000.87 ms</td>
+      <td>3.01%</td>
+    </tr>
+  
+    
+    <tr>
+      <td>GET /memberships/search/?query=a</td>
+      <td>n/a</td>
+      <td>1810.79 ms</td>
+      <td>1747.65 ms</td>
+      <td>2548.43 ms</td>
+      <td>60000.30 ms</td>
+      <td>1.28%</td>
+    </tr>
+  
+  </table>
+
+  <h2>Checks</h2>
+  <table>
+    <tr><th>Check</th><th>Pass Rate</th></tr>
+    <tr><td>All checks</td><td>95.57%</td></tr>
+  </table>
+
+  <h2>Interpretation Guide</h2>
+  <ul>
+    <li><strong>Good:</strong> low failure rate (&lt;1%) and stable P95/P99 without sharp tail growth.</li>
+    <li><strong>Warning:</strong> elevated P95/P99 (multi-second) or intermittent endpoint failures.</li>
+    <li><strong>Critical:</strong> sustained high failure rate or severe latency under moderate concurrency.</li>
+  </ul>
+</body>
+</html>

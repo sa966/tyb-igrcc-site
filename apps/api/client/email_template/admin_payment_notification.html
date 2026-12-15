@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% set label = notification_type_label or "Payment confirmed" %}
+{% set amount_text = payment_amount or amount %}
+{% block title %}New payment: {{ label }} · {{ product_name }}{% endblock %}
+{% block preheader %}{{ user_name or "A member" }} · {{ amount_text or "payment" }}{% if payment_reference %} · {{ payment_reference }}{% endif %}{% endblock %}
+{% block eyebrow %}Staff notification{% endblock %}
+{% block heading %}New payment: {{ label }}{% endblock %}
+{% block content %}
+{{ ui.p((user_name or "A member") ~ " has made a payment. The details are below for your records.") }}
+{% set rows = [
+    ("Type", label),
+    ("Member", user_name),
+    ("Email", user_email),
+    ("Amount", amount_text),
+    ("Status", payment_status or "Confirmed"),
+    ("Reference", payment_reference),
+    ("Date", payment_date),
+] %}
+{% if tee_date %}{% set rows = rows + [("Tee date", tee_date)] %}{% endif %}
+{% if tee_time %}{% set rows = rows + [("Tee time", tee_time)] %}{% endif %}
+{% if time_slot %}{% set rows = rows + [("Slot", time_slot)] %}{% endif %}
+{% if plan_name %}{% set rows = rows + [("Plan", plan_name)] %}{% endif %}
+{% if membership_status %}{% set rows = rows + [("Membership status", membership_status)] %}{% endif %}
+{{ ui.details(rows) }}
+{{ ui.p("No action is needed unless something looks wrong.", muted=true) }}
+{% endblock %}
+{% block footer_note %}Staff notification from {{ product_name }}.{% endblock %}

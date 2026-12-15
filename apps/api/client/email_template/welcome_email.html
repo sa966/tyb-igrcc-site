@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% block title %}Welcome to {{ product_name }}{% endblock %}
+{% block preheader %}Your account is set up. Book tee times, manage your connections and track your rounds.{% endblock %}
+{% block eyebrow %}Welcome{% endblock %}
+{% block heading %}Welcome to {{ product_name }}{% endblock %}
+{% block content %}
+{{ ui.p("Hi " ~ (name or "there") ~ ", thanks for signing up. We're glad to have you with us.") }}
+{{ ui.p("With " ~ product_name ~ " you can book tee times, manage your connections and keep track of your rounds, all in one place.") }}
+{{ ui.details([("Username", username)], title="Your account") }}
+{% set link = app_url("/") %}{% if link %}
+{{ ui.button(link, "Open TYB Golf") }}
+{% endif %}
+{{ ui.p("Questions about getting started? Contact the club using the details below.", muted=true) }}
+{{ ui.signoff() }}
+{% endblock %}

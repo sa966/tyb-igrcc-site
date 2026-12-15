@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% set ok = (payment_status or "Completed") | lower in ("paid", "success", "successful", "confirmed", "completed") %}
+{% block title %}{% if admin_notification %}Wallet credited: {{ user_name or "a golfer" }} · {{ product_name }}{% else %}Your wallet has been credited · {{ product_name }}{% endif %}{% endblock %}
+{% block preheader %}{% if admin_notification %}{{ user_name or "A golfer" }}'s wallet was credited{% if payment_amount %} with {{ payment_amount }}{% endif %}.{% else %}The club has added {{ payment_amount or "credit" }} to your wallet.{% if new_balance %} New balance: {{ new_balance }}.{% endif %}{% endif %}{% endblock %}
+{% block eyebrow %}{% if admin_notification %}Staff notification{% else %}Wallet receipt{% endif %}{% endblock %}
+{% block heading %}{% if admin_notification %}{{ user_name or "A golfer" }}'s wallet was credited{% else %}Your wallet has been credited{% endif %}{% endblock %}
+{% block content %}
+{% if admin_notification %}
+{{ ui.p((user_name or "A golfer") ~ "'s " ~ product_name ~ " wallet has been credited with " ~ (payment_amount or "the amount below") ~ ". Here is the receipt for your records.") }}
+{% else %}
+{{ ui.p("Hi " ~ (first_name or "there") ~ ", the club has added credit to your " ~ product_name ~ " wallet. This email is your receipt.") }}
+{% endif %}
+{{ ui.receipt(
+    number=(payment_reference or "Wallet credit"),
+    date=payment_date,
+    items=[(caption or "Wallet credit", payment_amount or "-")],
+    total=(payment_amount or "-"),
+    status=(payment_status or "Completed"),
+    status_tone=("success" if ok else "warning"),
+    billed_to=(user_name if admin_notification else None),
+    billed_to_sub=(user_email if admin_notification else None),
+    meta=[("Credited by", credited_by), ("Reference", payment_reference), ("New wallet balance", new_balance)]
+) }}
+{% if admin_notification %}
+{{ ui.p("No action is needed unless something looks wrong.", muted=true) }}
+{% else %}
+{{ ui.p("You can use your wallet balance to pay for tee times and green fees in the app, under Wallet.") }}
+{{ ui.p("Didn't expect this credit? Contact the club using the details below.", muted=true) }}
+{% if not admin_notification %}{% set link = app_url("/player/transactions") %}{% if link %}
+{{ ui.button(link, "View wallet") }}
+{% endif %}{% endif %}
+{{ ui.signoff() }}
+{% endif %}
+{% endblock %}
+{% block footer_note %}{% if admin_notification %}Staff notification from {{ product_name }}.{% else %}You're receiving this email because you have an account with {{ product_name }}.{% endif %}{% endblock %}

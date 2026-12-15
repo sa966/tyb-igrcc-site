@@ -1,0 +1,272 @@
+name: Deploy Management to Production
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: >-
+          Branch/tag to deploy from on the prod server. Until main is migrated
+          to the monorepo layout, deploy with ref=tyb-monorepo from the
+          branch context; once main is migrated the push trigger deploys it.
+        required: false
+        default: "main"
+        type: string
+      mode:
+        description: "deploy = rebuild management app; deploy-api = rebuild prod backend; diagnose = read-only server inspection"
+        required: false
+        default: "deploy"
+        type: choice
+        options:
+          - deploy
+          - deploy-api
+          - diagnose
+
+env:
+  DEPLOY_REF: ${{ inputs.ref || 'main' }}
+  MODE: ${{ inputs.mode || 'deploy' }}
+
+jobs:
+  deploy:
+    name: Deploy Management App to Production
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install sshpass
+        run: |
+          if ! command -v sshpass >/dev/null 2>&1; then
+            sudo apt-get update -q && sudo apt-get install -y -q sshpass
+          fi
+
+      - name: Deploy to production server
+        env:
+          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+          REMOTE_USER: ${{ secrets.REMOTE_USER }}
+          REMOTE_PASSWORD: ${{ secrets.REMOTE_PASSWORD }}
+          MGMT_ENV_CONTENT: ${{ secrets.MGMT_ENV_CONTENT }}
+          GIT_TOKEN: ${{ github.token }}
+          DEPLOY_REF: ${{ env.DEPLOY_REF }}
+          MODE: ${{ env.MODE }}
+        run: |
+          MGMT_B64="$(printf '%s' "$MGMT_ENV_CONTENT" | base64 | tr -d '\n')"
+          export SSHCMD="sshpass -p '$REMOTE_PASSWORD' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=25 '$REMOTE_USER@$REMOTE_HOST'"
+
+          if [ "$MODE" = "deploy-api" ]; then
+            echo "=== DEPLOY-API MODE: rebuilding prod backend from monorepo checkout ==="
+            eval "$SSHCMD env GIT_TOKEN='$GIT_TOKEN' bash -s" << 'ENDAPI'
+              set -euo pipefail
+              SVC=/opt/tyb
+              CLEAN_URL=https://github.com/aiq-ng/004001001-tyb-golf-backend.git
+              AUTH_URL="https://x-access-token:${GIT_TOKEN}@github.com/aiq-ng/004001001-tyb-golf-backend.git"
+
+              echo "=== updating checkout ==="
+              cd "$SVC"
+              git remote set-url origin "$CLEAN_URL"
+              git fetch "$AUTH_URL" "refs/heads/tyb-monorepo:refs/remotes/origin/tyb-monorepo" --force
+              git checkout -f -B tyb-monorepo refs/remotes/origin/tyb-monorepo
+              git reset --hard refs/remotes/origin/tyb-monorepo
+              git log -1 --format='  HEAD %h %ad %s' --date=iso
+
+              echo "=== env files present? ==="
+              ls apps/api/.envs/prod/ || { echo "MISSING .envs/prod — aborting"; exit 1; }
+
+              echo "=== loading prod env files (mirrors makefile LOAD_ENV) ==="
+              set -a
+              for f in apps/api/.envs/prod/.env.*; do
+                if [ -f "$f" ]; then
+                  echo "  loading $f"
+                  while IFS= read -r line; do
+                    case "$line" in
+                      \#*|'') continue ;;
+                      [A-Za-z_]*=*) eval "export $line" ;;
+                    esac
+                  done < "$f"
+                fi
+              done
+              set +a
+
+              echo "=== rebuilding prod api app container ==="
+              cd apps/api
+              # PROJECT_NAME is not present in any .envs file, yet the compose
+              # file uses it as `image:`, so it must be supplied here or the
+              # image name resolves empty and the build produces a stray tag.
+              #
+              # --env-file is required for `${APP_PORT}` interpolation in the
+              # `ports:` block. Without it compose falls back to publishing a
+              # random host port, nginx's proxy_pass to localhost:3800 then
+              # 502s and takes the whole public API offline.
+              ENV=prod \
+              PROJECT_NAME=tyb-golf-monorepo \
+              COMPOSE_PROJECT_NAME=tyb-golf-monorepo-prod \
+              docker compose --env-file .envs/prod/.env.app \
+                -f docker-compose.yaml -p tyb-golf-monorepo-prod \
+                up -d --no-deps --build app
+
+              echo "=== verifying the published port is still 3800 ==="
+              PUBLISHED=$(docker port tyb-golf-monorepo-prod-app-1 8000/tcp 2>/dev/null | head -1 || true)
+              echo "  $PUBLISHED"
+              case "$PUBLISHED" in
+                *:3800) echo "  port mapping correct" ;;
+                *) echo "  FATAL: expected 0.0.0.0:3800, got '$PUBLISHED'"; exit 1 ;;
+              esac
+
+              echo "=== waiting for health ==="
+              for i in $(seq 1 30); do
+                if curl -fsS -m 5 http://127.0.0.1:3800/api/v1/ping >/dev/null 2>&1; then
+                  echo "healthy after ${i}0s"; break
+                fi
+                sleep 10
+              done
+
+              echo "=== health ==="
+              curl -sS -m 10 http://127.0.0.1:3800/api/v1/ping || echo "ping failed"
+              echo
+              echo "=== login probe (invalid creds) ==="
+              curl -sS -m 15 -w '\nHTTP %{http_code}\n' -X POST http://127.0.0.1:3800/api/v1/auth/login/ \
+                -H 'Content-Type: application/json' \
+                -d '{"email":"nobody@tyb.invalid","password":"wrong-password"}' || echo "login probe failed"
+              echo "=== container ==="
+              docker ps --filter name=tyb-golf-monorepo-prod-app-1 --format '{{.Names}} {{.Image}} {{.Status}} {{.Ports}}'
+              echo "=== app logs (tail) ==="
+              docker logs --tail 25 tyb-golf-monorepo-prod-app-1 || true
+          ENDAPI
+            exit 0
+          fi
+
+          if [ "$MODE" = "diagnose" ]; then
+            echo "=== DIAGNOSE MODE (read-only) on $REMOTE_HOST ==="
+            eval "$SSHCMD bash -s" << 'ENDDIAG'
+              set -u
+              echo "=== date ==="; date -u
+              echo "=== memory/swap ==="
+              free -m || true
+              echo "=== load ==="
+              uptime || true
+              echo "=== build-related processes ==="
+              ps axo pid,ppid,pcpu,pmem,etime,cmd | grep -E "docker|next-swc|node|npm" | grep -v grep || true
+              echo "=== active docker buildx/builds ==="
+              docker ps --filter status=running --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}' || true
+              docker buildx ls 2>/dev/null || true
+              echo "=== docker ps -a ==="
+              docker ps -a --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+              echo "=== docker compose projects ==="
+              docker compose ls -a 2>/dev/null || true
+              echo "=== listening ports ==="
+              ss -tlnp 2>/dev/null | head -40 || netstat -tlnp 2>/dev/null | head -40 || true
+              echo "=== monorepo checkouts ==="
+              ls -la /opt/ 2>/dev/null
+              for d in /opt/*/; do
+                if [ -d "$d/.git" ]; then
+                  echo "--- $d ---"
+                  git -C "$d" remote get-url origin 2>/dev/null
+                  git -C "$d" branch --show-current 2>/dev/null
+                  git -C "$d" log -1 --format='  HEAD %h %ad %s' --date=iso 2>/dev/null
+                  git -C "$d" status --short 2>/dev/null | head -5
+                fi
+              done
+              echo "=== nginx sites ==="
+              (nginx -T 2>/dev/null || cat /etc/nginx/sites-enabled/* 2>/dev/null) | grep -vE "^\s*#|^\s*$" | head -100 || true
+              echo "=== api env files on monorepo checkout ==="
+              ls -la /opt/tyb/apps/api/.envs/ 2>/dev/null || echo "no .envs dir"
+              ls -la /opt/tyb/apps/api/.envs/prod/ 2>/dev/null || echo "no .envs/prod dir"
+              echo "=== prod api container details ==="
+              docker inspect -f 'created={{.Created}} image={{.Config.Image}} status={{.State.Status}} started={{.State.StartedAt}}' tyb-golf-monorepo-prod-app-1 2>/dev/null || true
+              docker image inspect -f 'image_created={{.Created}}' tyb-golf-monorepo-prod-app 2>/dev/null || true
+              echo "=== prod api health ==="
+              curl -sS -m 10 http://127.0.0.1:3800/api/v1/ping || echo "ping failed"
+              echo
+              echo "=== prod api login probe (invalid creds, read-only) ==="
+              curl -sS -m 15 -X POST http://127.0.0.1:3800/api/v1/auth/login/ \
+                -H 'Content-Type: application/json' \
+                -d '{"email":"nobody@tyb.invalid","password":"wrong-password"}' || echo "login probe failed"
+              echo
+              echo "=== atlas migration container logs (why exited 1) ==="
+              docker logs --tail 30 tyb-golf-monorepo-prod-atlas-1 2>&1 || true
+              echo "=== staging api health ==="
+              curl -sS -m 10 http://127.0.0.1:3801/api/v1/ping || echo "staging ping failed"
+              echo
+              echo "=== running systemd units of interest ==="
+              systemctl list-units --type=service --state=running 2>/dev/null | grep -iE "docker|nginx|tyb|api" | head -20 || true
+              echo "=== DIAGNOSE COMPLETE ==="
+          ENDDIAG
+            exit 0
+          fi
+
+          echo "=== Deploying ref '$DEPLOY_REF' to $REMOTE_HOST ==="
+          eval "$SSHCMD env DEPLOY_REF='$DEPLOY_REF' MGMT_B64='$MGMT_B64' GIT_TOKEN='$GIT_TOKEN' bash -s" << 'ENDSSH'
+            set -euo pipefail
+
+            SVC=/opt/tyb
+            CLEAN_URL=https://github.com/aiq-ng/004001001-tyb-golf-backend.git
+            AUTH_URL="https://x-access-token:${GIT_TOKEN}@github.com/aiq-ng/004001001-tyb-golf-backend.git"
+
+            echo "=== Updating repo checkout at $SVC ==="
+            if [ -d "$SVC/.git" ]; then
+              cd "$SVC"
+              git remote set-url origin "$CLEAN_URL"
+              git fetch "$AUTH_URL" "refs/heads/$DEPLOY_REF:refs/remotes/origin/$DEPLOY_REF" --force
+              git checkout -f -B "$DEPLOY_REF" "refs/remotes/origin/$DEPLOY_REF"
+              git reset --hard "refs/remotes/origin/$DEPLOY_REF"
+            else
+              git clone --branch "$DEPLOY_REF" --single-branch "$AUTH_URL" "$SVC"
+              cd "$SVC"
+              git remote set-url origin "$CLEAN_URL"
+            fi
+
+            echo "=== Stopping any running management containers ==="
+            (cd /opt/tyb/apps/management/infra/prod && docker compose -p prod down) >/dev/null 2>&1 || true
+            docker rm -f tyb-prod-management >/dev/null 2>&1 || true
+
+            PROD_DIR="$SVC/apps/management/infra/prod"
+            cd "$PROD_DIR"
+
+            echo "=== Writing management env files ==="
+            echo "$MGMT_B64" | base64 -d > .env.prod
+            cp .env.prod .env
+
+            echo "=== Building and starting management app ==="
+            docker compose -p prod up -d --build app
+
+            echo "=== Waiting for container ==="
+            sleep 20
+
+            echo "=== Verifying deployment ==="
+            RUN_STATE="$(docker inspect -f '{{.State.Running}}' tyb-prod-management 2>/dev/null || echo false)"
+            if [ "$RUN_STATE" = "true" ]; then
+              echo "Production management deployment successful!"
+              docker ps --filter name=tyb-prod-management
+              echo "=== local HTTP check ==="
+              curl -sS -o /tmp/mgmt_http.out -w 'HTTP %{http_code}\n' http://127.0.0.1:3009/ || true
+              head -c 300 /tmp/mgmt_http.out 2>/dev/null; echo
+              echo "=== container logs (tail) ==="
+              docker logs --tail 40 tyb-prod-management
+            else
+              echo "Deployment failed! Container not running."
+              echo "=== container state (ps -a) ==="
+              docker ps -a --filter name=tyb-prod-management
+              echo "=== inspect state ==="
+              docker inspect -f 'State={{.State.Status}} ExitCode={{.State.ExitCode}} OOMKilled={{.State.OOMKilled}} Error={{.State.Error}} RestartCount={{.RestartCount}} FinishedAt={{.State.FinishedAt}}' tyb-prod-management || true
+              echo "=== full container logs ==="
+              docker logs --tail 80 tyb-prod-management || true
+              echo "=== recent oom/kill events (dmesg) ==="
+              dmesg -T 2>/dev/null | grep -iE "oom|killed process|out of memory" | tail -5 || true
+              echo "=== journal lines for container ==="
+              (command -v journalctl >/dev/null && journalctl -u docker 2>/dev/null | tail -5) || true
+              echo "=== compose ps ==="
+              docker compose -p prod ps || true
+              exit 1
+            fi
+          ENDSSH
+
+      - name: Deployment status
+        if: success()
+        run: echo "Production management deployment completed. App on port 3009."
+
+      - name: Deployment failed
+        if: failure()
+        run: echo "Deployment failed. Check logs above."

@@ -1,0 +1,174 @@
+{
+  "generatedAt": "2026-05-11T02:59:05.796Z",
+  "environment": "staging",
+  "baseUrl": "https://staging.tybgolfclub.aiq.ng/api/v1",
+  "scenario": "shared-iterations",
+  "vus": 200,
+  "iterations": 10000,
+  "durationSec": 183.796709324,
+  "verdict": "Needs Optimization",
+  "totals": {
+    "totalRequests": 10000,
+    "passedExpectedStatus": 10000,
+    "failedExpectedStatus": 0,
+    "failureRatePct": 0,
+    "throughputRps": 54.40793818768446,
+    "checksPassedPct": 100
+  },
+  "latencyMs": {
+    "avg": 3573.9216940209913,
+    "p90": 7182.8936423000005,
+    "p95": 8929.699114749992,
+    "p99": 12106.405715890005,
+    "max": 17843.926319
+  },
+  "highlights": {
+    "worstP95Endpoint": {
+      "key": "round_scores",
+      "name": "GET /rounds/{id}/scores/",
+      "count": 860,
+      "avgMs": 6562.739800860457,
+      "p90Ms": 11029.826876100002,
+      "p95Ms": 12489.191320850001,
+      "p99Ms": 14783.6504016,
+      "maxMs": 17843.926319,
+      "failureRatePct": 0
+    },
+    "slowEndpointCountP95Over5s": 7,
+    "highFailEndpointCountOver3pct": 0
+  },
+  "endpoints": [
+    {
+      "key": "round_scores",
+      "name": "GET /rounds/{id}/scores/",
+      "count": 860,
+      "avgMs": 6562.739800860457,
+      "p90Ms": 11029.826876100002,
+      "p95Ms": 12489.191320850001,
+      "p99Ms": 14783.6504016,
+      "maxMs": 17843.926319,
+      "failureRatePct": 0
+    },
+    {
+      "key": "scorecards_list",
+      "name": "GET /scorecards/",
+      "count": 800,
+      "avgMs": 6276.009451813751,
+      "p90Ms": 10384.2788083,
+      "p95Ms": 11607.42130525,
+      "p99Ms": 13410.80850632,
+      "maxMs": 15107.611973,
+      "failureRatePct": 0
+    },
+    {
+      "key": "rounds_list",
+      "name": "GET /rounds/",
+      "count": 804,
+      "avgMs": 5769.761701208953,
+      "p90Ms": 10056.8427605,
+      "p95Ms": 11100.971590799996,
+      "p99Ms": 13052.628776270003,
+      "maxMs": 14628.213774,
+      "failureRatePct": 0
+    },
+    {
+      "key": "tournaments_list",
+      "name": "GET /tournaments/",
+      "count": 855,
+      "avgMs": 4274.480278315789,
+      "p90Ms": 7080.7014074,
+      "p95Ms": 8500.468859299997,
+      "p99Ms": 10324.693929420007,
+      "maxMs": 11563.724321,
+      "failureRatePct": 0
+    },
+    {
+      "key": "tournament_leaderboard",
+      "name": "GET /tournaments/{id}/leaderboard/",
+      "count": 829,
+      "avgMs": 3883.472734412546,
+      "p90Ms": 6571.478265000001,
+      "p95Ms": 7508.377885799994,
+      "p99Ms": 8963.007422560004,
+      "maxMs": 11521.980712,
+      "failureRatePct": 0
+    },
+    {
+      "key": "tournament_rounds",
+      "name": "GET /tournaments/{id}/rounds/",
+      "count": 822,
+      "avgMs": 3754.608516925787,
+      "p90Ms": 6134.0526389999995,
+      "p95Ms": 6979.8960871,
+      "p99Ms": 8964.195639379996,
+      "maxMs": 10737.743933,
+      "failureRatePct": 0
+    },
+    {
+      "key": "round_scorecard",
+      "name": "GET /rounds/{id}/scorecard/",
+      "count": 839,
+      "avgMs": 3622.5703333063157,
+      "p90Ms": 5934.8351796,
+      "p95Ms": 6707.222239799998,
+      "p99Ms": 7968.794919840001,
+      "maxMs": 9659.448015,
+      "failureRatePct": 0
+    },
+    {
+      "key": "tee_book_write_path",
+      "name": "POST /tee_times/{id}/book/ (safe-invalid)",
+      "count": 818,
+      "avgMs": 2529.4027507946207,
+      "p90Ms": 4393.6230055000005,
+      "p95Ms": 4975.63032675,
+      "p99Ms": 6206.609745710008,
+      "maxMs": 7984.66073,
+      "failureRatePct": 0
+    },
+    {
+      "key": "tee_times_list",
+      "name": "GET /tee_times/",
+      "count": 811,
+      "avgMs": 2344.952043504317,
+      "p90Ms": 4072.701852,
+      "p95Ms": 4546.0136875,
+      "p99Ms": 5346.776091399999,
+      "maxMs": 6863.538222,
+      "failureRatePct": 0
+    },
+    {
+      "key": "tee_bookings",
+      "name": "GET /tee_times/bookings/",
+      "count": 861,
+      "avgMs": 2018.9524432961693,
+      "p90Ms": 3458.951884,
+      "p95Ms": 4026.23586,
+      "p99Ms": 5422.390107799997,
+      "maxMs": 7714.506065,
+      "failureRatePct": 0
+    },
+    {
+      "key": "tournament_teams",
+      "name": "GET /tournaments/{id}/teams/",
+      "count": 862,
+      "avgMs": 1666.8494600800461,
+      "p90Ms": 2806.8997093,
+      "p95Ms": 3282.98567335,
+      "p99Ms": 4281.704149689999,
+      "maxMs": 5443.891426,
+      "failureRatePct": 0
+    },
+    {
+      "key": "ping",
+      "name": "GET /ping/",
+      "count": 839,
+      "avgMs": 345.5430884421933,
+      "p90Ms": 440.1544074000001,
+      "p95Ms": 481.33356149999986,
+      "p99Ms": 622.2073008,
+      "maxMs": 907.524711,
+      "failureRatePct": 0
+    }
+  ]
+}

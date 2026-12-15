@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% block title %}{{ requester_name or "A golfer" }} wants to connect · {{ product_name }}{% endblock %}
+{% block preheader %}{{ requester_name or "A golfer" }} sent you a connection request on {{ product_name }}.{% endblock %}
+{% block eyebrow %}Connection request{% endblock %}
+{% block heading %}{{ requester_name or "A golfer" }} wants to connect{% endblock %}
+{% block content %}
+{{ ui.p("Hi " ~ (recipient_first_name or "there") ~ ", " ~ (requester_name or "a golfer") ~ " would like to connect with you on " ~ product_name ~ ".") }}
+{{ ui.details([("Name", requester_name), ("Username", ("@" ~ requester_username) if requester_username else None)]) }}
+{{ ui.p("Connected golfers can follow each other's rounds and invite each other to play. Open the app to accept or decline.") }}
+{% set link = app_url("/player/notifications") %}{% if link %}
+{{ ui.button(link, "View request") }}
+{% endif %}
+{{ ui.signoff() }}
+{% endblock %}

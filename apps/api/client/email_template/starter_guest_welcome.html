@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% block title %}Your {{ product_name }} guest account is ready{% endblock %}
+{% block preheader %}The club has set up a guest account for you so your bookings and check-ins are all in one place.{% endblock %}
+{% block eyebrow %}Guest account{% endblock %}
+{% block heading %}Your guest account is ready{% endblock %}
+{% block content %}
+{{ ui.p("Hi " ~ (first_name or "there") ~ ", the club has created a " ~ product_name ~ " guest account for you so your bookings and check-ins can be kept together.") }}
+{{ ui.p("Get the app to see your bookings, payments and future visits." ~ ((" Sign in with " ~ email ~ ".") if email else "")) }}
+{% set link = app_url("/login") %}{% if link %}
+{{ ui.button(link, "Open TYB Golf") }}
+{% endif %}
+{{ ui.p("Didn't expect this email, or need help signing in later? Contact the club using the details below.", muted=true) }}
+{{ ui.signoff() }}
+{% endblock %}

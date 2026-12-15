@@ -1,0 +1,76 @@
+# {{ ansible_managed }}
+# Website and CMS for {{ tyb_env }}. A file of its own: the shared vhost and the
+# other sites on this server are not touched.
+
+# Behind Cloudflare the visitor's address is in CF-Connecting-IP. The site reads
+# the last X-Forwarded-For entry, so it is handed exactly one value.
+map $http_cf_connecting_ip $tyb_site_client_ip {
+    default $http_cf_connecting_ip;
+    "" $remote_addr;
+}
+
+# 1 only for the bare "/" (no query string)
+map $request_uri $tyb_site_front {
+    default 0;
+    "/" 1;
+}
+
+server {
+    listen 80;
+    server_name {{ site_fqdn }}{{ ' ' ~ site_public_fqdn if site_public_fqdn else '' }};
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name {{ site_fqdn }};
+    ssl_certificate {{ site_tls_cert }};
+    ssl_certificate_key {{ site_tls_key }};
+    ssl_protocols TLSv1.2 TLSv1.3;
+    client_max_body_size 12m; # image uploads are limited to 10 MB
+{% if site_public_fqdn %}
+
+    # This host is the CMS: opening the bare address goes to the sign-in page. The site
+    # itself, and the pages the CMS previews (which carry a query string), still load.
+    if ($tyb_site_front) { return 302 /cms; }
+{% endif %}
+
+    location / {
+        proxy_pass http://127.0.0.1:{{ site_port }};
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $tyb_site_client_ip;
+        proxy_set_header X-Forwarded-For $tyb_site_client_ip;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 30s;
+        proxy_read_timeout 60s;
+    }
+}
+{% if site_public_fqdn %}
+
+# The public website. Same app; the CMS lives on {{ site_fqdn }} only.
+server {
+    listen 443 ssl http2;
+    server_name {{ site_public_fqdn }};
+    ssl_certificate {{ site_tls_cert }};
+    ssl_certificate_key {{ site_tls_key }};
+    ssl_protocols TLSv1.2 TLSv1.3;
+    client_max_body_size 1m;
+
+    location ^~ /cms { return 302 https://{{ site_fqdn }}$request_uri; }
+    location ^~ /api/cms { return 404; }
+
+    location / {
+        proxy_pass http://127.0.0.1:{{ site_port }};
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $tyb_site_client_ip;
+        proxy_set_header X-Forwarded-For $tyb_site_client_ip;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 30s;
+        proxy_read_timeout 60s;
+    }
+}
+{% endif %}

@@ -1,0 +1,265 @@
+{
+  "expo": {
+    "name": "TYB Golf",
+    "slug": "tyb",
+    "version": "1.1.3",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "tyb",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#EFE9DC",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tybigcc.aiq",
+      "buildNumber": "51",
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "associatedDomains": [
+        "applinks:tybgolfclub.aiq.ng",
+        "applinks:staging.tybgolfclub.aiq.ng",
+        "applinks:api.tybigrcc.ng",
+        "applinks:staging.tybigrcc.ng"
+      ],
+      "infoPlist": {
+        "CFBundleURLTypes": [
+          {
+            "CFBundleURLSchemes": [
+              "com.googleusercontent.apps.772562400666-1fsuatdaqon4flp8n9at65v24f9heteh"
+            ]
+          },
+          {
+            "CFBundleURLSchemes": [
+              "com.tybigcc.aiq"
+            ]
+          }
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.tyb.igcc",
+      "versionCode": 1074,
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "backgroundColor": "#123524",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": false,
+          "data": [
+            {
+              "scheme": "com.tyb.igcc",
+              "host": "oauthredirect"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        },
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "tybgolfclub.aiq.ng",
+              "pathPrefix": "/a/"
+            },
+            {
+              "scheme": "https",
+              "host": "tybgolfclub.aiq.ng",
+              "pathPrefix": "/follow/"
+            },
+            {
+              "scheme": "https",
+              "host": "tybgolfclub.aiq.ng",
+              "pathPrefix": "/news/"
+            },
+            {
+              "scheme": "https",
+              "host": "tybgolfclub.aiq.ng",
+              "pathPrefix": "/scoreboard"
+            },
+            {
+              "scheme": "https",
+              "host": "tybgolfclub.aiq.ng",
+              "path": "/app"
+            },
+            {
+              "scheme": "https",
+              "host": "staging.tybgolfclub.aiq.ng",
+              "pathPrefix": "/a/"
+            },
+            {
+              "scheme": "https",
+              "host": "staging.tybgolfclub.aiq.ng",
+              "pathPrefix": "/follow/"
+            },
+            {
+              "scheme": "https",
+              "host": "staging.tybgolfclub.aiq.ng",
+              "pathPrefix": "/news/"
+            },
+            {
+              "scheme": "https",
+              "host": "staging.tybgolfclub.aiq.ng",
+              "pathPrefix": "/scoreboard"
+            },
+            {
+              "scheme": "https",
+              "host": "staging.tybgolfclub.aiq.ng",
+              "path": "/app"
+            },
+            {
+              "scheme": "https",
+              "host": "api.tybigrcc.ng",
+              "pathPrefix": "/a/"
+            },
+            {
+              "scheme": "https",
+              "host": "api.tybigrcc.ng",
+              "pathPrefix": "/follow/"
+            },
+            {
+              "scheme": "https",
+              "host": "api.tybigrcc.ng",
+              "pathPrefix": "/news/"
+            },
+            {
+              "scheme": "https",
+              "host": "api.tybigrcc.ng",
+              "pathPrefix": "/scoreboard"
+            },
+            {
+              "scheme": "https",
+              "host": "api.tybigrcc.ng",
+              "path": "/app"
+            },
+            {
+              "scheme": "https",
+              "host": "staging.tybigrcc.ng",
+              "pathPrefix": "/a/"
+            },
+            {
+              "scheme": "https",
+              "host": "staging.tybigrcc.ng",
+              "pathPrefix": "/follow/"
+            },
+            {
+              "scheme": "https",
+              "host": "staging.tybigrcc.ng",
+              "pathPrefix": "/news/"
+            },
+            {
+              "scheme": "https",
+              "host": "staging.tybigrcc.ng",
+              "pathPrefix": "/scoreboard"
+            },
+            {
+              "scheme": "https",
+              "host": "staging.tybigrcc.ng",
+              "path": "/app"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "permissions": [
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA"
+      ]
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "./plugins/withTybWatch",
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#123524",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain"
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow TYB Golf to use Face ID to unlock the app."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#123524"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow TYB Golf to access your photos to update your profile picture."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow TYB Golf to use your camera to scan QR codes and check in."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": false,
+      "inlineModules": {
+        "watchedDirectories": [
+          "modules/phone"
+        ]
+      }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "7152c7bb-49e6-4f00-825f-bb393c4db525",
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "TYB Watch",
+                  "bundleIdentifier": "com.tybigcc.aiq.watch",
+                  "entitlements": {
+                    "com.apple.developer.healthkit": true
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "owner": "aiq.ng",
+    "runtimeVersion": "1.1.0",
+    "updates": {
+      "url": "https://u.expo.dev/7152c7bb-49e6-4f00-825f-bb393c4db525",
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 3000
+    }
+  }
+}

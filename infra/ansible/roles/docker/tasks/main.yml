@@ -1,0 +1,66 @@
+---
+# Install Docker Engine + compose plugin on a bare Ubuntu node, plus a 2G
+# swapfile (the prod droplet is 1GB RAM; the TYB stack needs ~630MB).
+
+- name: Install prerequisites
+  apt:
+    name:
+      - ca-certificates
+      - curl
+      - gnupg
+    state: present
+    update_cache: true
+
+- name: Add Docker GPG key
+  apt_key:
+    url: https://download.docker.com/linux/ubuntu/gpg
+    state: present
+
+- name: Add Docker apt repo
+  apt_repository:
+    repo: "deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+    state: present
+
+- name: Install Docker packages
+  apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-buildx-plugin
+      - docker-compose-plugin
+    state: present
+    update_cache: true
+
+- name: Ensure docker service running
+  service:
+    name: docker
+    state: started
+    enabled: true
+
+# ---- Swap (1GB RAM droplet) ----
+- name: Check existing swap
+  command: swapon --show --noheadings
+  register: swap_status
+  changed_when: false
+
+- name: Create 2G swapfile
+  command: fallocate -l 2G /swapfile
+  args:
+    creates: /swapfile
+  when: swap_status.stdout == ""
+
+- name: Format swapfile
+  command: mkswap /swapfile
+  when: swap_status.stdout == ""
+
+- name: Enable swapfile
+  command: swapon /swapfile
+  when: swap_status.stdout == ""
+
+- name: Persist swap in fstab
+  lineinfile:
+    path: /etc/fstab
+    regexp: '^/swapfile '
+    line: '/swapfile none swap sw 0 0'
+  when: swap_status.stdout == ""

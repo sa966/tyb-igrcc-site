@@ -1,0 +1,49 @@
+{
+  "name": "golf-app-types",
+  "version": "1.0.6",
+  "description": "TypeScript definitions for Golf App gRPC services",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "*.json"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "golf",
+    "grpc",
+    "typescript",
+    "protobuf",
+    "api"
+  ],
+  "author": "Golf App Team",
+  "license": "MIT",
+  "dependencies": {
+    "@grpc/grpc-js": "^1.9.0",
+    "@grpc/proto-loader": "^0.7.0",
+    "google-protobuf": "^3.21.2",
+    "grpc_tools_node_protoc_ts": "^5.3.3",
+    "grpc-tools": "^1.13.0"
+  },
+  "devDependencies": {
+    "ts-morph": "^27.0.2",
+    "ts-proto": "^1.181.2",
+    "typescript": "^5.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiq-ng/golfApp-backend.git",
+    "directory": "client"
+  },
+  "bugs": {
+    "url": "https://github.com/aiq-ng/golfApp-backend/issues"
+  },
+  "homepage": "https://github.com/aiq-ng/golfApp-backend#readme"
+}

@@ -1,0 +1,87 @@
+pipeline {
+    agent {
+        docker { 
+            image "ghcr.io/opsguild/metaldeploy:latest"
+            registryUrl "https://ghcr.io"
+            registryCredentialsId "github-auth"
+            args '--entrypoint="" -v /var/run/docker.sock:/var/run/docker.sock'
+        }
+    }
+
+    environment {
+        GIT_AUTH_METHOD = 'token'
+        GIT_USER = 'hordunlarmy'
+        GIT_URL = 'https://github.com/aiq-ng/golfApp-backend.git'
+        USE_SUDO = 'true'
+        DEPLOYMENT_TYPE= 'baremetal'
+        ENV_FILES_GENERATE = 'true'
+        ENV_FILES_STRUCTURE = 'auto'
+        ENV_FILES_CREATE_ROOT = 'false'
+        ENV_FILES_FORMAT = 'auto'
+    }
+
+    stages {
+        stage('Security And Release Gates') {
+            steps {
+                sh '''
+                    python3 -m pip install --upgrade pip
+                    poetry run python -m pip install bandit pip-audit
+                    make security-ci
+                    make preflight-prod
+                    make ci-release-gate
+                '''
+            }
+        }
+
+        stage('Deploy Staging') {
+            when { branch 'staging' }
+            steps {
+                withCredentials([
+                    string(credentialsId: 'git-token',         variable: 'GIT_TOKEN'),
+                    string(credentialsId: 'remote-pass', variable: 'REMOTE_PASSWORD'),
+                    string(credentialsId: 'remote-host', variable: 'REMOTE_HOST'),
+                    string(credentialsId: 'remote-user', variable: 'REMOTE_USER'),
+
+                    // Secrets
+                    file(credentialsId: 'staging-app-env',      variable: 'ENV_APP'),
+                    file(credentialsId: 'staging-atlas-env',    variable: 'ENV_ATLAS'),
+                    file(credentialsId: 'staging-database-env', variable: 'ENV_DATABASE'),
+                    file(credentialsId: 'staging-minio-env',    variable: 'ENV_MINIO'),
+                    file(credentialsId: 'staging-redis-env',    variable: 'ENV_REDIS')
+                ]) {
+                   script {
+                       def cmd = 'export env=staging && make up && make migrate'
+                       withEnv(["ENVIRONMENT=staging", "DEPLOY_COMMAND=${cmd}"]) {
+                           sh "python /app/main.py"
+                       }
+                   }
+                }
+            }
+        }
+
+        stage('Deploy Production') {
+            when { branch 'main' }
+            steps {
+                withCredentials([
+                    string(credentialsId: 'git-token',      variable: 'GIT_TOKEN'),
+                    string(credentialsId: 'remote-pass', variable: 'REMOTE_PASSWORD'),
+                    string(credentialsId: 'remote-host', variable: 'REMOTE_HOST'),
+                    string(credentialsId: 'remote-user', variable: 'REMOTE_USER'),
+
+                    file(credentialsId: 'prod-app-env',      variable: 'ENV_APP'),
+                    file(credentialsId: 'prod-atlas-env',    variable: 'ENV_ATLAS'),
+                    file(credentialsId: 'prod-database-env', variable: 'ENV_DATABASE'),
+                    file(credentialsId: 'prod-minio-env',    variable: 'ENV_MINIO'),
+                    file(credentialsId: 'prod-redis-env',    variable: 'ENV_REDIS')
+                ]) {
+                   script {
+                       def cmd = 'export env=prod && make up && make migrate'
+                       withEnv(["ENVIRONMENT=prod", "DEPLOY_COMMAND=${cmd}"]) {
+                           sh "python /app/main.py"
+                       }
+                   }
+                }
+            }
+        }
+    }
+}

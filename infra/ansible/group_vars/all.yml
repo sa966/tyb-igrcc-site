@@ -1,0 +1,19 @@
+---
+tyb_zone: tybigrcc.ng
+tyb_repo_url: git@github.com:aiq-ng/004001001-tyb-golf-backend.git
+tyb_ref: tyb-monorepo
+compose_project: tyb-golf-monorepo
+# The monorepo on the operator machine (admin images are built here: prod has 1GB RAM).
+monorepo_local: "{{ playbook_dir }}/../.."
+# Written by `terraform apply` (cloudflare_origin_ca_certificate); used when present.
+origin_cert_dir: "{{ '~/.config/tyb/origin' | expanduser }}"
+use_origin_cert: "{{ (origin_cert_dir ~ '/origin.pem') is exists }}"
+tyb_fqdns: "{{ tyb_hostnames | map('regex_replace', '$', '.' ~ tyb_zone) | list }}"
+db_container: "{{ compose_project }}-{{ tyb_env }}-database-1"
+# Website and CMS (apps/site): its own hostname, container and data folder.
+site_enabled: true
+site_fqdn: "{{ site_hostname }}.{{ tyb_zone }}"
+# site_public_hostname (optional): the public website lives there and /cms moves to site_hostname.
+site_public_fqdn: "{{ site_public_hostname ~ '.' ~ tyb_zone if site_public_hostname is defined else '' }}"
+site_url: "https://{{ site_public_fqdn or site_fqdn }}"
+site_dir: "{{ tyb_dir }}-site"

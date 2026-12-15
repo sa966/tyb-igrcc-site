@@ -1,0 +1,15 @@
+---
+# Routine code deploy: API (rebuild + swap), migrations, admin.
+# make deploy ENV=staging, then make deploy ENV=prod
+- name: Deploy TYB
+  hosts: "{{ target | default('staging') }}"
+  become: true
+  roles:
+    - role: app
+      vars:
+        app_mode: deploy
+    - role: admin
+    - role: cms
+      when: site_enabled
+
+- import_playbook: smoke.yml

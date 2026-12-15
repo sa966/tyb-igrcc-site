@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% block title %}You're invited to join {{ product_name }}{% endblock %}
+{% block preheader %}{% if invitation_code %}Use invitation code {{ invitation_code }} to create your {{ product_name }} account.{% else %}You've been invited to create a {{ product_name }} account.{% endif %}{% endblock %}
+{% block eyebrow %}Invitation{% endblock %}
+{% block heading %}You're invited to join {{ product_name }}{% endblock %}
+{% block content %}
+{{ ui.p("Hi there, you've been invited to join " ~ product_name ~ ", the club's app for booking tee times, paying green fees and keeping track of your golf.") }}
+{% if invitation_code %}
+{{ ui.p("Enter this code when you sign up:") }}
+{{ ui.code(invitation_code, "Invitation code") }}
+{% endif %}
+{% set link = app_url("/register") %}{% if link %}
+{{ ui.button(link, "Get started") }}
+{% endif %}
+{{ ui.p("Not expecting this invitation? You can ignore this email.", muted=true) }}
+{{ ui.signoff() }}
+{% endblock %}
+{% block footer_note %}You're receiving this email because you were invited to {{ product_name }}.{% endblock %}

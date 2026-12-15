@@ -1,0 +1,135 @@
+{# Shared email building blocks. Inline styles only: many clients strip <style>. #}
+
+{% macro p(text, muted=false) -%}
+<p style="margin:0 0 16px 0; font-size:15px; line-height:24px; color:{{ '#8a8172' if muted else '#3f3b36' }};">{{ text }}</p>
+{%- endmacro %}
+
+{% macro button(url, label) -%}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px 0;">
+  <tr>
+    <td style="border-radius:8px; background-color:#14532d;">
+      <a href="{{ url }}" target="_blank" style="display:inline-block; padding:13px 24px; font-family:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:15px; line-height:20px; font-weight:600; color:#ffffff; text-decoration:none; border-radius:8px;">{{ label }}</a>
+    </td>
+  </tr>
+</table>
+{%- endmacro %}
+
+{# One-time code: big, spaced, easy to read and copy. #}
+{% macro code(value, note=None) -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 20px 0;">
+  <tr>
+    <td align="center" style="background-color:#f3f6f1; border:1px solid #dfe8dc; border-radius:10px; padding:22px 12px;">
+      <div class="code" style="font-family:'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace; font-size:34px; line-height:40px; font-weight:700; letter-spacing:10px; color:#14532d; word-break:break-all;">{{ value }}</div>
+      {% if note %}<div style="margin-top:8px; font-size:13px; line-height:18px; color:#6b6458;">{{ note }}</div>{% endif %}
+    </td>
+  </tr>
+</table>
+{%- endmacro %}
+
+{% macro pill(text, tone="success") -%}
+{%- set c = {"success": ("#e7f3ea", "#166534"), "danger": ("#fbe9e7", "#b42318"), "warning": ("#fdf3e1", "#9a6100"), "neutral": ("#efece5", "#57524a")}[tone] -%}
+<span style="display:inline-block; padding:3px 10px; border-radius:999px; background-color:{{ c[0] }}; color:{{ c[1] }}; font-size:12px; line-height:18px; font-weight:700; letter-spacing:0.3px;">{{ text }}</span>
+{%- endmacro %}
+
+{# Label / value rows. rows = [(label, value), ...]; empty values are skipped. #}
+{% macro details(rows, title=None) -%}
+{% if title %}<p style="margin:8px 0 6px 0; font-size:12px; line-height:16px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#8a8172;">{{ title }}</p>{% endif %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px 0;">
+  {% for label, value in rows if value not in (None, "", "None") %}
+  <tr>
+    <td style="padding:10px 0; border-top:1px solid #efebe3; font-size:14px; line-height:20px; color:#8a8172; vertical-align:top;">{{ label }}</td>
+    <td align="right" style="padding:10px 0 10px 16px; border-top:1px solid #efebe3; font-size:14px; line-height:20px; color:#1c1917; font-weight:600; text-align:right; vertical-align:top;">{{ value }}</td>
+  </tr>
+  {% endfor %}
+  <tr><td colspan="2" style="border-top:1px solid #efebe3; font-size:0; line-height:0;">&nbsp;</td></tr>
+</table>
+{%- endmacro %}
+
+{% macro notice(text, tone="info") -%}
+{%- set c = {"info": ("#f3f6f1", "#14532d"), "warning": ("#fdf6e7", "#9a6100"), "danger": ("#fdf0ee", "#b42318")}[tone] -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 20px 0;">
+  <tr>
+    <td style="background-color:{{ c[0] }}; border-left:3px solid {{ c[1] }}; border-radius:6px; padding:12px 14px; font-size:14px; line-height:21px; color:#3f3b36;">{{ text }}</td>
+  </tr>
+</table>
+{%- endmacro %}
+
+{#
+  A real receipt. items = [(description, amount), ...];
+  meta = [(label, value), ...] shown under the total (method, reference ...).
+  status_tone: success | danger | warning | neutral.
+#}
+{% macro receipt(number, date, items, total, status=None, status_tone="success", billed_to=None, billed_to_sub=None, meta=[]) -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px 0; border:1px solid #e7e2d6; border-radius:10px;">
+  <tr>
+    <td style="padding:18px 20px 14px 20px; border-bottom:1px dashed #ddd6c8;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td style="vertical-align:top;">
+            <div style="font-size:12px; line-height:16px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#8a8172;">Receipt</div>
+            <div style="margin-top:4px; font-family:'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace; font-size:14px; line-height:20px; color:#1c1917; font-weight:600;">{{ number }}</div>
+            {% if date %}<div style="font-size:13px; line-height:18px; color:#8a8172;">{{ date }}</div>{% endif %}
+          </td>
+          {% if status %}<td align="right" style="vertical-align:top; text-align:right;">{{ pill(status, status_tone) }}</td>{% endif %}
+        </tr>
+      </table>
+    </td>
+  </tr>
+  {% if billed_to %}
+  <tr>
+    <td style="padding:14px 20px 0 20px;">
+      <div style="font-size:12px; line-height:16px; color:#8a8172;">Billed to</div>
+      <div style="font-size:14px; line-height:20px; color:#1c1917; font-weight:600;">{{ billed_to }}</div>
+      {% if billed_to_sub %}<div style="font-size:13px; line-height:18px; color:#8a8172;">{{ billed_to_sub }}</div>{% endif %}
+    </td>
+  </tr>
+  {% endif %}
+  <tr>
+    <td style="padding:10px 20px 4px 20px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        {% for description, amount in items %}
+        <tr>
+          <td style="padding:8px 0; font-size:14px; line-height:20px; color:#3f3b36;">{{ description }}</td>
+          <td align="right" style="padding:8px 0 8px 12px; font-size:14px; line-height:20px; color:#1c1917; text-align:right; white-space:nowrap;">{{ amount }}</td>
+        </tr>
+        {% endfor %}
+        <tr>
+          <td style="padding:12px 0 10px 0; border-top:1px solid #1c1917; font-size:15px; line-height:20px; color:#1c1917; font-weight:700;">Total</td>
+          <td align="right" style="padding:12px 0 10px 12px; border-top:1px solid #1c1917; font-size:17px; line-height:22px; color:#1c1917; font-weight:700; text-align:right; white-space:nowrap;">{{ total }}</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  {% set meta_rows = meta | selectattr(1) | list %}
+  {% if meta_rows %}
+  <tr>
+    <td style="padding:4px 20px 16px 20px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#faf8f3; border-radius:8px;">
+        {% for label, value in meta_rows %}
+        <tr>
+          <td style="padding:7px 12px; font-size:13px; line-height:18px; color:#8a8172;">{{ label }}</td>
+          <td align="right" style="padding:7px 12px; font-size:13px; line-height:18px; color:#3f3b36; text-align:right;">{{ value }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </td>
+  </tr>
+  {% endif %}
+</table>
+{%- endmacro %}
+
+{# QR for check-in, with a fallback line for clients that block images. #}
+{% macro qr(src, caption) -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 24px 0;">
+  <tr>
+    <td align="center" style="padding:20px; border:1px solid #e7e2d6; border-radius:10px;">
+      <img src="{{ src }}" width="168" height="168" alt="Check-in QR code" style="display:block; width:168px; height:168px;">
+      <div style="margin-top:10px; font-size:13px; line-height:18px; color:#6b6458;">{{ caption }}</div>
+    </td>
+  </tr>
+</table>
+{%- endmacro %}
+
+{% macro signoff() -%}
+<p style="margin:8px 0 0 0; font-size:15px; line-height:24px; color:#3f3b36;">See you on the course,<br><strong style="color:#1c1917;">{{ team_name }}</strong></p>
+{%- endmacro %}

@@ -1,0 +1,18 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+overrides:
+  "postcss>source-map-js": "1.2.2"
+  react-native-svg: "15.15.4"
+  # apps/management TipTap: keep optional menu extensions on the pinned release.
+  "@tiptap/extension-bubble-menu": "3.31.3"
+  "@tiptap/extension-floating-menu": "3.31.3"
+
+patchedDependencies:
+  expo-modules-jsi@57.0.4: patches/expo-modules-jsi@57.0.4.patch
+
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - unrs-resolver

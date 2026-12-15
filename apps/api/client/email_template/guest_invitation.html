@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% block title %}You're invited to play{% if round_name %} {{ round_name }}{% endif %} · {{ product_name }}{% endblock %}
+{% block preheader %}You've been invited to a round{% if round_name %}, {{ round_name }}{% endif %}.{% if invitation_code %} Your invitation code is {{ invitation_code }}.{% endif %}{% endblock %}
+{% block eyebrow %}Invitation{% endblock %}
+{% block heading %}You're invited to a round{% endblock %}
+{% block content %}
+{{ ui.p("Hi there, you've been invited to join a round of golf on " ~ product_name ~ ".") }}
+{{ ui.details([("Round", round_name), ("Green fee", green_fee_amount)]) }}
+{% if invitation_code %}
+{{ ui.code(invitation_code, "Your invitation code · expires in 7 days") }}
+{% endif %}
+{{ ui.p("To join, open the " ~ product_name ~ " app (or get it from your app store), sign up with your email address and enter this code, then complete your registration and payment.") }}
+{% set link = app_url("/register") %}{% if link %}
+{{ ui.button(link, "Accept invitation") }}
+{% endif %}
+{{ ui.signoff() }}
+{% endblock %}
+{% block footer_note %}You're receiving this email because you were invited to {{ product_name }}.{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% set status = membership_status or "Active" %}
+{% set plan_label = (plan_name if "membership" in plan_name | lower else plan_name ~ " membership") if plan_name else "Club membership" %}
+{% set active = status | lower in ("active", "activated", "paid", "successful", "completed") %}
+{% block title %}Your membership is active · {{ product_name }}{% endblock %}
+{% block preheader %}Receipt for your {{ plan_name or "membership" }}{% if end_date %}, valid until {{ end_date }}{% endif %}.{% endblock %}
+{% block eyebrow %}Membership receipt{% endblock %}
+{% block heading %}Your membership is active{% endblock %}
+{% block content %}
+{{ ui.p("Hi " ~ (first_name or "there") ~ ", thanks for your payment. Your membership is now active and this email is your receipt.") }}
+{{ ui.receipt(
+    number=(payment_reference or "Membership"),
+    date=payment_date,
+    items=[(plan_label ~ ((", valid until " ~ end_date) if end_date else ""), amount or "-")],
+    total=(amount or "-"),
+    status=status,
+    status_tone=("success" if active else "warning"),
+    meta=[("Reference", payment_reference)]
+) }}
+{{ ui.p("You can now book tee times as a member in the " ~ product_name ~ " app. We'll remind you before your membership is due for renewal.") }}
+{{ ui.p("Didn't make this payment? Contact the club straight away using the details below.", muted=true) }}
+{% set link = app_url("/player/membership") %}{% if link %}
+{{ ui.button(link, "View membership") }}
+{% endif %}
+{{ ui.signoff() }}
+{% endblock %}

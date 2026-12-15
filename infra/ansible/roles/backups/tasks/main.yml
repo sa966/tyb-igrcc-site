@@ -1,0 +1,13 @@
+---
+- name: Backup script
+  template:
+    src: tyb-backup.sh.j2
+    dest: /usr/local/bin/tyb-backup
+    mode: "0750"
+
+- name: Nightly at 02:30 UTC (03:30 Lagos)
+  cron:
+    name: tyb-backup
+    minute: "30"
+    hour: "2"
+    job: "/usr/local/bin/tyb-backup >> /var/log/tyb-backup.log 2>&1"

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Staging Load Test Report - 10,000 Authenticated Requests</title>
+  <style>
+    :root{
+      --bg:#0b1020; --panel:#141b2d; --muted:#9fb0d0; --text:#ecf2ff;
+      --line:#263352; --ok:#19c37d; --warn:#f5a524; --bad:#ef4444; --accent:#60a5fa;
+    }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .wrap{max-width:1280px;margin:0 auto;padding:28px}
+    .hero{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+    h1{margin:0 0 6px;font-size:28px} .sub{color:var(--muted)}
+    .badge{padding:8px 12px;border-radius:999px;font-weight:700;border:1px solid var(--line)}
+    .badge.ok{color:var(--ok);border-color:color-mix(in srgb, var(--ok), #000 65%)}
+    .badge.warn{color:var(--warn);border-color:color-mix(in srgb, var(--warn), #000 65%)}
+    .badge.bad{color:var(--bad);border-color:color-mix(in srgb, var(--bad), #000 65%)}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+    .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+    .v{font-size:24px;font-weight:800;margin-top:6px}
+    .section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+    .section h2{margin:0 0 10px;font-size:18px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{text-align:left;color:#c8d6f5;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+    td{color:#e7efff}
+    .ok{color:var(--ok);font-weight:700}.warn{color:var(--warn);font-weight:700}.bad{color:var(--bad);font-weight:700}
+    .bar-wrap{height:6px;background:#1f2944;border-radius:999px;margin-top:6px}
+    .bar{height:6px;background:linear-gradient(90deg,var(--accent),#2dd4bf);border-radius:999px}
+    ul{margin:8px 0 0 18px;color:#d7e4ff}
+    code{background:#0f172a;border:1px solid #263352;padding:2px 6px;border-radius:6px}
+    @media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Staging Performance & Resilience Report</h1>
+        <div class="sub">10,000 authenticated requests across high-traffic GolfApp endpoints</div>
+      </div>
+      <div class="badge warn">Needs Optimization</div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><div class="k">Total Requests</div><div class="v">10000</div></div>
+      <div class="card"><div class="k">Throughput</div><div class="v">54.41 req/s</div></div>
+      <div class="card"><div class="k">Failure Rate</div><div class="v">0.00%</div></div>
+      <div class="card"><div class="k">Checks Passed</div><div class="v">100.00%</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><div class="k">Latency Avg</div><div class="v">3573.92 ms</div></div>
+      <div class="card"><div class="k">Latency P90</div><div class="v">7182.89 ms</div></div>
+      <div class="card"><div class="k">Latency P95</div><div class="v">8929.70 ms</div></div>
+      <div class="card"><div class="k">Latency P99</div><div class="v">12106.41 ms</div></div>
+    </div>
+
+    <div class="section">
+      <h2>Executive Summary</h2>
+      <ul>
+        <li><strong>Scope:</strong> authenticated high-traffic patterns including tee times, scoring, and tournament endpoints.</li>
+        <li><strong>Test Shape:</strong> <code>200</code> virtual users, shared <code>10000</code> iterations.</li>
+        <li><strong>Observed:</strong> 10000 successful-status outcomes and 0 non-expected-status outcomes.</li>
+        <li><strong>Primary Signal:</strong> tail latency (P95/P99) is the key performance risk under rapid load.</li>
+        <li><strong>Worst P95 Endpoint:</strong> GET /rounds/{id}/scores/ (12489.19 ms).</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Endpoint Breakdown (Sorted by P95)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Endpoint</th>
+            <th>Requests</th>
+            <th>Avg</th>
+            <th>P90</th>
+            <th>P95</th>
+            <th>P99</th>
+            <th>Max</th>
+            <th>Fail Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+      <tr>
+        <td>GET /rounds/{id}/scores/</td>
+        <td>860</td>
+        <td>6562.74 ms</td>
+        <td>11029.83 ms</td>
+        <td>
+          12489.19 ms
+          <div class="bar-wrap"><div class="bar" style="width:100%"></div></div>
+        </td>
+        <td>14783.65 ms</td>
+        <td>17843.93 ms</td>
+        <td class="ok">0.00%</td>
+      </tr>
+      <tr>
+        <td>GET /scorecards/</td>
+        <td>800</td>
+        <td>6276.01 ms</td>
+        <td>10384.28 ms</td>
+        <td>
+          11607.42 ms
+          <div class="bar-wrap"><div class="bar" style="width:93%"></div></div>
+        </td>
+        <td>13410.81 ms</td>
+        <td>15107.61 ms</td>
+        <td class="ok">0.00%</td>
+      </tr>
+      <tr>
+        <td>GET /rounds/</td>
+        <td>804</td>
+        <td>5769.76 ms</td>
+        <td>10056.84 ms</td>
+        <td>
+          11100.97 ms
+          <div class="bar-wrap"><div class="bar" style="width:89%"></div></div>
+        </td>
+        <td>13052.63 ms</td>
+        <td>14628.21 ms</td>
+        <td class="ok">0.00%</td>
+      </tr>
+      <tr>
+        <td>GET /tournaments/</td>
+        <td>855</td>
+        <td>4274.48 ms</td>
+        <td>7080.70 ms</td>
+        <td>
+          8500.47 ms
+          <div class="bar-wrap"><div class="bar" style="width:68%"></div></div>
+        </td>
+        <td>10324.69 ms</td>
+        <td>11563.72 ms</td>
+        <td class="ok">0.00%</td>
+      </tr>
+      <tr>
+        <td>GET /tournaments/{id}/leaderboard/</td>
+        <td>829</td>
+        <td>3883.47 ms</td>
+        <td>6571.48 ms</td>
+        <td>
+          7508.38 ms
+          <div class="bar-wrap"><div class="bar" style="width:60%"></div></div>
+        </td>
+        <td>8963.01 ms</td>
+        <td>11521.98 ms</td>
+        <td class="ok">0.00%</td>
+      </tr>
+      <tr>
+        <td>GET /tournaments/{id}/rounds/</td>
+        <td>822</td>
+        <td>3754.61 ms</td>
+        <td>6134.05 ms</td>
+        <td>
+          6979.90 ms
+          <div class="bar-wrap"><div class="bar" style="width:56%"></div></div>
+        </td>
+        <td>8964.20 ms</td>
+        <td>10737.74 ms</td>
+        <td class="ok">0.00%</td>
+      </tr>
+      <tr>
+        <td>GET /rounds/{id}/scorecard/</td>
+        <td>839</td>
+        <td>3622.57 ms</td>
+        <td>5934.84 ms</td>
+        <td>
+          6707.22 ms
+          <div class="bar-wrap"><div class="bar" style="width:54%"></div></div>
+        </td>
+        <td>7968.79 ms</td>
+        <td>9659.45 ms</td>
+        <td class="ok">0.00%</td>
+      </tr>
+      <tr>
+        <td>POST /tee_times/{id}/book/ (safe-invalid)</td>
+        <td>818</td>
+        <td>2529.40 ms</td>
+        <td>4393.62 ms</td>
+        <td>
+          4975.63 ms
+          <div class="bar-wrap"><div class="bar" style="width:40%"></div></div>
+        </td>
+        <td>6206.61 ms</td>
+        <td>7984.66 ms</td>
+        <td class="ok">0.00%</td>
+      </tr>
+      <tr>
+        <td>GET /tee_times/</td>
+        <td>811</td>
+        <td>2344.95 ms</td>
+        <td>4072.70 ms</td>
+        <td>
+          4546.01 ms
+          <div class="bar-wrap"><div class="bar" style="width:36%"></div></div>
+        </td>
+        <td>5346.78 ms</td>
+        <td>6863.54 ms</td>
+        <td class="ok">0.00%</td>
+      </tr>
+      <tr>
+        <td>GET /tee_times/bookings/</td>
+        <td>861</td>
+        <td>2018.95 ms</td>
+        <td>3458.95 ms</td>
+        <td>
+          4026.24 ms
+          <div class="bar-wrap"><div class="bar" style="width:32%"></div></div>
+        </td>
+        <td>5422.39 ms</td>
+        <td>7714.51 ms</td>
+        <td class="ok">0.00%</td>
+      </tr>
+      <tr>
+        <td>GET /tournaments/{id}/teams/</td>
+        <td>862</td>
+        <td>1666.85 ms</td>
+        <td>2806.90 ms</td>
+        <td>
+          3282.99 ms
+          <div class="bar-wrap"><div class="bar" style="width:26%"></div></div>
+        </td>
+        <td>4281.70 ms</td>
+        <td>5443.89 ms</td>
+        <td class="ok">0.00%</td>
+      </tr>
+      <tr>
+        <td>GET /ping/</td>
+        <td>839</td>
+        <td>345.54 ms</td>
+        <td>440.15 ms</td>
+        <td>
+          481.33 ms
+          <div class="bar-wrap"><div class="bar" style="width:4%"></div></div>
+        </td>
+        <td>622.21 ms</td>
+        <td>907.52 ms</td>
+        <td class="ok">0.00%</td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Run Context</h2>
+      <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Base URL</td><td><code>https://staging.tybgolfclub.aiq.ng/api/v1</code></td></tr>
+        <tr><td>Started (approx)</td><td>2026-05-11T02:56:01.999Z</td></tr>
+        <tr><td>Generated</td><td>2026-05-11T02:59:05.796Z</td></tr>
+        <tr><td>Scenario</td><td>shared-iterations (10000 requests, 200 VUs)</td></tr>
+        <tr><td>Execution Time</td><td>183.80 seconds</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Targeted Engineering Actions</h2>
+      <ul>
+        <li><strong>Database:</strong> inspect query plans and add/adjust indexes for tee-time, rounds, and tournament listing filters.</li>
+        <li><strong>Caching:</strong> cache hot read endpoints with short TTL to absorb repeated list/detail reads.</li>
+        <li><strong>API/Workers:</strong> tune worker count and max-requests limits for production, then re-run with stepped load profiles.</li>
+        <li><strong>Observability:</strong> instrument per-endpoint DB time, app time, and external dependency time to isolate P95 spikes.</li>
+        <li><strong>SLO Gate:</strong> enforce release threshold of P95 &lt; 2s for read endpoints and &lt; 3.5s for booking/scoring writes.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

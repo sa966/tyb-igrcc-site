@@ -1,0 +1,114 @@
+---
+# API stack: code at tyb_ref, env/credential files from the vault, compose
+# up, migrations (atlas + views/functions/triggers via `make migrate`).
+
+- name: git + make
+  apt:
+    name: [git, make]
+    state: present
+  when: manage_host
+
+# ---- code ------------------------------------------------------------------
+- name: GitHub deploy key
+  copy:
+    content: "{{ vault_deploy_key }}"
+    dest: /root/.ssh/tyb_deploy_key
+    mode: "0600"
+  no_log: true
+  when: tyb_checkout == 'github'
+
+- name: SSH config for github.com
+  blockinfile:
+    path: /root/.ssh/config
+    create: true
+    mode: "0600"
+    marker: "# {mark} TYB deploy key"
+    block: |
+      Host github.com
+        IdentityFile /root/.ssh/tyb_deploy_key
+        IdentitiesOnly yes
+        StrictHostKeyChecking accept-new
+  when: tyb_checkout == 'github'
+
+- name: Code from GitHub
+  git:
+    repo: "{{ tyb_repo_url }}"
+    dest: "{{ tyb_dir }}"
+    version: "{{ tyb_ref }}"
+    key_file: /root/.ssh/tyb_deploy_key
+    accept_newhostkey: true
+  when: tyb_checkout == 'github'
+
+- name: Code pushed from the operator machine (server has no GitHub access)
+  when: tyb_checkout == 'push'
+  block:
+    - name: Repository exists on the server
+      shell: test -d {{ tyb_dir }}/.git || git init -q {{ tyb_dir }}
+      changed_when: false
+
+    - name: Push the ref
+      command: git -C {{ monorepo_local }} push -q {{ ansible_user }}@{{ ansible_host }}:{{ tyb_dir }} {{ tyb_ref }}:refs/remotes/origin/{{ tyb_ref }}
+      delegate_to: localhost
+      become: false
+      changed_when: true
+
+    - name: Fast-forward the checkout
+      shell: |
+        cd {{ tyb_dir }}
+        if git rev-parse -q --verify HEAD >/dev/null; then
+          git merge --ff-only -q origin/{{ tyb_ref }}
+        else
+          git checkout -q -b {{ tyb_ref }} origin/{{ tyb_ref }}
+        fi
+      args:
+        executable: /bin/bash
+      changed_when: true
+
+# ---- secrets ---------------------------------------------------------------
+- name: Secret file directories
+  file:
+    path: "{{ tyb_dir }}/{{ item | dirname }}"
+    state: directory
+    mode: "0755"
+  loop: "{{ vault_repo_files.keys() | list }}"
+
+- name: Env and credential files
+  copy:
+    content: "{{ item.value }}"
+    dest: "{{ tyb_dir }}/{{ item.key }}"
+    mode: "0600"
+  loop: "{{ vault_repo_files | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}"
+  no_log: true
+
+# ---- containers ------------------------------------------------------------
+- name: Start the full stack (new server)
+  command: make {{ tyb_env }} PROJECT_NAME={{ compose_project }}
+  args:
+    chdir: "{{ tyb_dir }}/apps/api"
+  when: app_mode == 'fresh'
+  changed_when: true
+
+- name: Rebuild and swap the API container
+  command: make redeploy-app env={{ tyb_env }} PROJECT_NAME={{ compose_project }}
+  args:
+    chdir: "{{ tyb_dir }}/apps/api"
+  when: app_mode == 'deploy'
+  changed_when: true
+
+- name: Migrations, views, functions and triggers
+  command: make migrate env={{ tyb_env }} PROJECT_NAME={{ compose_project }}
+  args:
+    chdir: "{{ tyb_dir }}/apps/api"
+  register: migrate
+  changed_when: true
+  failed_when: migrate.rc != 0 or 'ERROR' in migrate.stdout
+
+- name: API answers
+  uri:
+    url: "http://127.0.0.1:{{ api_port }}/api/v1/config/public/"
+  register: api_ping
+  retries: 30
+  delay: 5
+  until: api_ping.status == 200

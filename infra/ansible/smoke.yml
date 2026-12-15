@@ -1,0 +1,33 @@
+---
+# Every public hostname answers through Cloudflare, and the API is up.
+- name: Smoke test
+  hosts: "{{ target | default('prod') }}"
+  gather_facts: false
+  tasks:
+    - name: API through each hostname
+      uri:
+        url: "https://{{ item }}/api/v1/config/public/"
+      loop: "{{ tyb_fqdns + ([legacy_domain] if legacy_domain else []) }}"
+      delegate_to: localhost
+      register: api_check
+      retries: 6 # services restarted moments ago may need a few seconds
+      delay: 5
+      until: api_check.status == 200
+
+    - name: Web pages
+      uri:
+        url: "https://{{ item }}"
+        follow_redirects: none
+        status_code: [200, 302, 307]
+      loop:
+        - "{{ tyb_fqdns[0] }}/login"
+      delegate_to: localhost
+
+    - name: Website and CMS
+      uri:
+        url: "https://{{ item }}"
+        follow_redirects: none
+        status_code: [200, 307]
+      loop: "{{ [(site_public_fqdn or site_fqdn) ~ '/', site_fqdn ~ '/cms/login'] }}"
+      delegate_to: localhost
+      when: site_enabled

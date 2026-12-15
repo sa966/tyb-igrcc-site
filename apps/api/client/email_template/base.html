@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- Light only: dark-mode clients would otherwise invert the crest and brand colours. -->
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>{% block title %}{{ product_name }}{% endblock %}</title>
+  <style>
+    body { margin: 0; padding: 0; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table { border-collapse: collapse; mso-table-lspace: 0; mso-table-rspace: 0; }
+    img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }
+    a { color: #14532d; }
+    @media only screen and (max-width: 600px) {
+      .shell { padding: 16px 8px !important; }
+      .card-pad { padding: 28px 22px !important; }
+      .h1 { font-size: 21px !important; line-height: 28px !important; }
+      .code { font-size: 28px !important; letter-spacing: 6px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0; padding:0; background-color:#f4f2ec;">
+  {# Inbox preview line, hidden in the message itself. #}
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#f4f2ec; opacity:0;">
+    {% block preheader %}{% endblock %}&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f2ec;">
+    <tr>
+      <td class="shell" align="center" style="padding:32px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+
+          {# Brand row: small crest + club name, above the card. #}
+          <tr>
+            <td style="padding:0 4px 16px 4px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  {% if image_tyb %}
+                  <td style="padding-right:10px; vertical-align:middle;">
+                    <img src="{{ image_tyb }}" width="36" height="36" alt="{{ product_name }}" style="display:block; width:36px; height:36px;">
+                  </td>
+                  {% endif %}
+                  <td style="vertical-align:middle; font-family:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:15px; font-weight:700; color:#14532d; letter-spacing:0.2px;">
+                    {{ product_name }}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {# Card #}
+          <tr>
+            <td style="background-color:#ffffff; border:1px solid #e7e2d6; border-top:4px solid #14532d; border-radius:12px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="card-pad" style="padding:36px 36px 32px 36px; font-family:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#3f3b36; font-size:15px; line-height:24px; text-align:left;">
+                    {% set eyebrow_text %}{% block eyebrow %}{% endblock %}{% endset %}
+                    {% if eyebrow_text | trim %}
+                    <p style="margin:0 0 8px 0; font-size:12px; line-height:16px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#8a8172;">{{ eyebrow_text | trim }}</p>
+                    {% endif %}
+                    <h1 class="h1" style="margin:0 0 16px 0; font-size:23px; line-height:30px; font-weight:700; color:#1c1917;">{% block heading %}{% endblock %}</h1>
+                    {% block content %}{% endblock %}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {# Footer #}
+          <tr>
+            <td style="padding:24px 8px 8px 8px; font-family:-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:12px; line-height:18px; color:#8a8172; text-align:center;">
+              {% block footer_note %}You're receiving this email because you have an account with {{ product_name }}.{% endblock %}<br>
+              {% if support_email %}Questions? Contact <a href="mailto:{{ support_email }}" style="color:#14532d; text-decoration:underline;">{{ support_email }}</a>{% if app_link %} or use Help &amp; support in the app{% endif %}.<br>{% elif app_link %}Questions? Use Help &amp; support in the app.<br>{% endif %}
+              <span style="color:#a39a8b;">&copy; {{ current_year or "" }} {{ club_name or product_name }}</span>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

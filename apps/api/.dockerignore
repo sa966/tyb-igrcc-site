@@ -1,0 +1,17 @@
+.git
+__pycache__/
+*.pyc
+.env
+.vscode
+data/
+docs/
+# Runtime data is a mounted volume (./storage:/app/storage), so it is never
+# needed in the image. Its Postgres/MinIO backups are gigabytes that were being
+# copied into the build context on every build — bloating the image and filling
+# the host disk (builds failed with "no space left on device").
+storage/
+.run-logs/
+*.log
+.venv/
+.pytest_cache/
+.mypy_cache/

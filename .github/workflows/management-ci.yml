@@ -1,0 +1,69 @@
+name: Management CI
+
+on:
+  push:
+    branches:
+      - main
+      - staging
+      - tyb-monorepo
+    paths:
+      - "apps/management/**"
+  pull_request:
+    branches:
+      - main
+      - staging
+      - tyb-monorepo
+    paths:
+      - "apps/management/**"
+
+jobs:
+  lint-and-build:
+    name: Lint, Typecheck & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/management
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        # version comes from the root package.json "packageManager" field —
+        # pinning both here and there makes pnpm/action-setup error out.
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "pnpm"
+          cache-dependency-path: apps/management/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Lint
+        run: pnpm run lint
+        continue-on-error: true
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Build
+        run: pnpm run build
+        env:
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL }}
+          NEXT_PUBLIC_WS_URL: ${{ vars.NEXT_PUBLIC_WS_URL }}
+          NEXT_PUBLIC_REPOSITORY_ACCESS_CODE: ${{ vars.NEXT_PUBLIC_REPOSITORY_ACCESS_CODE }}
+          NEXT_PUBLIC_STARTER_HOST: ${{ vars.NEXT_PUBLIC_STARTER_HOST }}
+
+      - name: Verify build output
+        run: |
+          if [ -d ".next" ]; then
+            echo "Build successful"
+            ls -la .next | head -5
+          else
+            echo "Build failed - .next directory not found"
+            exit 1
+          fi

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% block title %}{{ inviter_name or "A golfer" }} invited you to {{ round_name or "a round" }} · {{ product_name }}{% endblock %}
+{% block preheader %}{{ inviter_name or "A golfer" }} invited you to join {{ round_name or "a round" }}. Open the app to accept.{% endblock %}
+{% block eyebrow %}Round invitation{% endblock %}
+{% block heading %}You're invited to {{ round_name or "a round" }}{% endblock %}
+{% block content %}
+{{ ui.p("Hi " ~ (first_name or "Golfer") ~ ", " ~ (inviter_name or "a golfer") ~ " has invited you to join " ~ (round_name or "a round") ~ ".") }}
+{{ ui.details([
+    ("Round", round_name),
+    ("Invited by", inviter_name),
+    ("Payment required", "Yes" if payment_required else "No"),
+    ("Green fee", (green_fee_amount or "-") if payment_required else None),
+]) }}
+{% if payment_required %}
+{{ ui.p("You'll be asked to pay the green fee when you accept.") }}
+{% endif %}
+{{ ui.p("Open the " ~ product_name ~ " app to accept or decline your invitation.") }}
+{% set link = app_url("/player") %}{% if link %}
+{{ ui.button(link, "View invitation") }}
+{% endif %}
+{{ ui.signoff() }}
+{% endblock %}

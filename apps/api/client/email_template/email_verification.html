@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% block title %}Your verification code · {{ product_name }}{% endblock %}
+{% block preheader %}Your {{ product_name }} code is {{ otp or "" }}. It expires in 15 minutes.{% endblock %}
+{% block eyebrow %}Verification code{% endblock %}
+{% block heading %}Here's your code{% endblock %}
+{% block content %}
+{{ ui.p("Hi " ~ (name or "there") ~ ", enter this code in the " ~ product_name ~ " app to continue.") }}
+{{ ui.code(otp or "", "Expires in 15 minutes") }}
+{{ ui.notice("Never share this code. The club will never ask you for it by phone, message or email.", "info") }}
+{{ ui.p("If you didn't ask for a code, you can ignore this email. Your account is safe.", muted=true) }}
+{% endblock %}

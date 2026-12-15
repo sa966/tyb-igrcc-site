@@ -1,0 +1,78 @@
+---
+# Restore Postgres (and optionally MinIO files) from a backup.
+#   make restore ENV=prod                       latest nightly dump on the server
+#   make restore ENV=prod DB=/opt/tyb/backups/prod-...sql.gz MINIO=/opt/tyb/backups/prod-...-minio.tar.gz
+#   make restore ENV=prod LOCAL_DB=../backups/x.sql.gz LOCAL_MINIO=../backups/x-minio.tar.gz   (fresh server)
+# Destructive: the database is dropped and recreated.
+- name: Restore TYB data
+  hosts: "{{ target | default('prod') }}"
+  become: true
+  vars:
+    data_dir: "{{ tyb_dir }}/apps/api/data/{{ tyb_env }}"
+    compose: docker compose -p {{ compose_project }}-{{ tyb_env }}
+  tasks:
+    - name: Upload local backups (fresh server)
+      copy:
+        src: "{{ item }}"
+        dest: "/tmp/{{ item | basename }}"
+        mode: "0600"
+      loop: "{{ [local_db | default(''), local_minio | default('')] | select | list }}"
+
+    - name: Pick the database dump
+      shell: ls -t {{ backup_dir | default(tyb_dir ~ '/backups') }}/{{ tyb_env }}-*.sql.gz | head -1
+      register: latest_dump
+      changed_when: false
+      when: restore_db is not defined and local_db is not defined
+
+    - name: Dump and files to restore
+      set_fact:
+        db_file: "{{ ('/tmp/' ~ (local_db | basename)) if local_db is defined else (restore_db | default(latest_dump.stdout)) }}"
+        minio_file: "{{ ('/tmp/' ~ (local_minio | basename)) if local_minio is defined else (restore_minio | default('')) }}"
+
+    - name: Confirm
+      pause:
+        prompt: "Replace the {{ tyb_env }} database with {{ db_file }}{{ ' and MinIO files with ' ~ minio_file if minio_file else '' }}? Type yes"
+      register: confirm
+      failed_when: confirm.user_input != 'yes'
+
+    - name: Stop the API
+      command: "{{ compose }} stop app"
+      args:
+        chdir: "{{ tyb_dir }}/apps/api"
+      changed_when: true
+
+    - name: Recreate the database and load the dump
+      shell: |
+        set -eo pipefail
+        docker exec {{ db_container }} sh -c 'psql -U "$POSTGRES_USER" -d postgres -v ON_ERROR_STOP=1 -c "DROP DATABASE IF EXISTS \"$POSTGRES_DB\";" -c "CREATE DATABASE \"$POSTGRES_DB\" OWNER \"$POSTGRES_USER\";"'
+        gunzip -c {{ db_file }} | docker exec -i {{ db_container }} sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -q'
+      args:
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Restore MinIO files
+      when: minio_file | length > 0
+      shell: |
+        set -e
+        cd {{ tyb_dir }}/apps/api
+        {{ compose }} stop minio
+        rm -rf {{ data_dir }}/minio.restoring && mkdir {{ data_dir }}/minio.restoring
+        tar -C {{ data_dir }}/minio.restoring -xzf {{ minio_file }}
+        rm -rf {{ data_dir }}/minio && mv {{ data_dir }}/minio.restoring/minio {{ data_dir }}/minio
+        rmdir {{ data_dir }}/minio.restoring
+        {{ compose }} start minio
+      args:
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Start the API
+      command: "{{ compose }} start app"
+      args:
+        chdir: "{{ tyb_dir }}/apps/api"
+      changed_when: true
+
+    - name: Re-apply views, functions and triggers
+      command: make migrate env={{ tyb_env }} PROJECT_NAME={{ compose_project }}
+      args:
+        chdir: "{{ tyb_dir }}/apps/api"
+      changed_when: true

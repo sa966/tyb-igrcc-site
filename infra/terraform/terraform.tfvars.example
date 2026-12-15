@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars (gitignored) and adjust. Tokens are NOT set here:
+#   set -a; source ~/.config/tyb/cloudflare.env; set +a
+#   export CLOUDFLARE_API_TOKEN=$TYB_CLOUDFLARE_KEY
+#   export DIGITALOCEAN_TOKEN=<DigitalOcean API token>
+admin_ssh_cidrs            = ["203.0.113.10/32"]
+ssh_key_fingerprints       = ["aa:bb:cc:..."]
+restrict_web_to_cloudflare = false # true once tybgolfclub.aiq.ng is retired
+ssl_mode                   = "full" # "strict" once the origin cert is on prod and staging

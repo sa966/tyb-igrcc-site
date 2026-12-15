@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% block title %}{{ subject or product_name }}{% endblock %}
+{% block preheader %}{{ (message or "") | replace("\n", " ") | truncate(110) }}{% endblock %}
+{% block heading %}{{ subject or product_name }}{% endblock %}
+{% block content %}
+{% if recipient_name %}{{ ui.p("Hi " ~ recipient_name ~ ",") }}{% endif %}
+{% for para in (message or "").split("\n\n") if para | trim %}
+<p style="margin:0 0 16px 0; font-size:15px; line-height:24px; color:#3f3b36;">{{ para | trim | replace("\n", "<br>" | safe) }}</p>
+{% endfor %}
+{% if action_link %}
+{{ ui.button(action_link, action_label or "View details") }}
+{% else %}
+{{ ui.p("Open the " ~ product_name ~ " app to see the details.", muted=true) }}
+{% endif %}
+{% endblock %}

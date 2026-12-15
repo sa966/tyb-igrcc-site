@@ -1,0 +1,20 @@
+---
+# OS baseline for a server that is TYB's alone. The droplet firewall is
+# managed by Terraform (DigitalOcean firewall), so ufw stays off.
+- name: Timezone UTC (matches the running servers; the app converts to club time)
+  community.general.timezone:
+    name: Etc/UTC
+
+- name: Base packages
+  apt:
+    name: [git, make, curl, gzip, unattended-upgrades]
+    state: present
+    update_cache: true
+
+- name: Automatic security updates
+  copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    mode: "0644"

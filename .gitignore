@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+*.tsbuildinfo
+
+# Local handoff docs / credentials (never commit)
+docs/handoff/
+
+# Build outputs
+dist/
+build/
+lib/
+!apps/site/src/lib/
+!apps/mobile/src/lib/
+!apps/mobile/src/lib/**
+!apps/management/src/lib/
+!apps/management/src/lib/**
+.esexpo/
+.turbo/
+
+# Expo / React Native
+apps/mobile/.expo/
+apps/mobile/android/
+apps/mobile/ios/
+apps/mobile/web-build/
+apps/mobile/*.jks
+apps/mobile/*.keystore
+apps/mobile/!*.ts
+
+# Python / FastAPI (apps/api)
+apps/api/.venv/
+apps/api/__pycache__/
+apps/api/**/__pycache__/
+apps/api/.pytest_cache/
+apps/api/.mypy_cache/
+apps/api/data/
+apps/api/.envs/
+!apps/api/.envs/
+!apps/api/.envs/dev/
+apps/api/.envs/dev/.env.*
+!apps/api/.envs/dev/.env.*.example
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Storage / runtime artifacts
+apps/api/storage/*
+!apps/api/storage/.gitkeep
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+.vercel
+.env*

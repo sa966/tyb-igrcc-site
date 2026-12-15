@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% set days_text = (days_left ~ " day" ~ ("" if days_left == 1 else "s")) if days_left is not none and days_left is defined else "a few days" %}
+{% block title %}Your membership expires in {{ days_text }} · {{ product_name }}{% endblock %}
+{% block preheader %}Your {{ plan_name or "membership" }} ends{% if end_date %} on {{ end_date }}{% else %} soon{% endif %}. Renew in the app.{% endblock %}
+{% block eyebrow %}Membership{% endblock %}
+{% block heading %}Your membership expires in {{ days_text }}{% endblock %}
+{% block content %}
+{{ ui.p("Hi " ~ (first_name or "there") ~ ", your " ~ product_name ~ " membership will expire in " ~ days_text ~ ".") }}
+{{ ui.details([("Plan", plan_name), ("Expiry date", end_date), ("Auto-renew", auto_renewal_label)]) }}
+{{ ui.p("To avoid any interruption, renew your membership in the " ~ product_name ~ " app before it expires.") }}
+{% set link = app_url("/player/membership") %}{% if link %}
+{{ ui.button(link, "Renew in the app") }}
+{% endif %}
+{{ ui.signoff() }}
+{% endblock %}

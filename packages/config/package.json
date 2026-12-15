@@ -1,0 +1,25 @@
+{
+  "name": "@tyb/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TYB shared runtime configuration (API URLs, app defaults, environment).",
+  "license": "UNLICENSED",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "echo 'config: no tests'",
+    "clean": "rm -rf dist .tsup"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  }
+}

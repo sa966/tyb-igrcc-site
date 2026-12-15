@@ -1,0 +1,11 @@
+.git
+.github
+.next
+.turbo
+node_modules
+npm-debug.log
+Dockerfile
+.vscode
+.idea
+.env*
+

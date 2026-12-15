@@ -1,0 +1,25 @@
+services:
+  # Next.js Application
+  app:
+    container_name: tyb-prod-management
+    build:
+      context: ../..
+      dockerfile: infra/prod/Dockerfile
+      args:
+        - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}
+        - NEXT_PUBLIC_WS_URL=${NEXT_PUBLIC_WS_URL}
+        - NEXT_PUBLIC_REPOSITORY_ACCESS_CODE=${NEXT_PUBLIC_REPOSITORY_ACCESS_CODE}
+        - NEXT_PUBLIC_STARTER_HOST=${NEXT_PUBLIC_STARTER_HOST}
+    env_file:
+      - .env.prod
+    ports:
+      - "3009:3000"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

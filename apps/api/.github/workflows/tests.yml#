@@ -1,0 +1,159 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    environment: development
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Create dev environment files if missing
+        run: |
+          mkdir -p .envs/dev
+          # Only create files if they don't exist
+          [ -f .envs/dev/.env.app ] || cat > .envs/dev/.env.app << 'EOF'
+          ENV=dev
+          APP_PORT=8000
+          DB_HOST=database
+          DB_PORT=5432
+          DB_USER=postgres
+          DB_NAME=golfapp
+          DB_PASSWORD=dev_password
+          SECRET_KEY=dev_secret_key_change_me
+
+          BYPASS_AUTH=False
+          LOG_LEVEL=DEBUG
+          ACCESS_TOKEN_EXPIRE_MINUTES=210
+          REFRESH_TOKEN_EXPIRE_MINUTES=1440
+
+
+          REDIS_HOST=redis
+          REDIS_PORT=6379
+          REDIS_PASSWORD=dev_redis_password
+
+          MINIO_BUCKET_NAME=public
+          MINIO_ENDPOINT=minio:9000
+          MINIO_SCHEME=http
+          MINIO_HOST=localhost
+          MINIO_PORT=9000
+          MINIO_ACCESS_KEY=minioadmin
+          MINIO_SECRET_KEY=minioadmin
+          MINIO_SECURE=False
+
+          PAYSTACK_SECRET_KEY=test_paystack_secret
+          PAYSTACK_PUBLIC_KEY=test_paystack_public
+
+          GOOGLE_CLIENT_SECRET=test_google_client_secret
+          GOOGLE_CLIENT_IDS=407408718192.apps.googleusercontent.com
+
+          EMAIL_AUTH_KEY=dev_key
+          EMAIL_API_URL=https://api.dev.com
+          EMAIL_SENDER_ADDRESS=dev@example.com
+          EMAIL_SENDER_NAME=Dev Sender
+          ACCOUNT_CREATION=account-creation
+          EMAIL_VERIFY=email-verify
+          PASSWORD_RESET=reset-password
+          PASSWORD_RESET_SUCCESS=password-update-success
+          WELCOME_EMAIL=welcome-email
+
+          EOF
+          
+          [ -f .envs/dev/.env.database ] || cat > .envs/dev/.env.database << 'EOF'
+          POSTGRES_PORT=5432
+          POSTGRES_USER=postgres
+          POSTGRES_PASSWORD=dev_password
+          POSTGRES_DB=golfapp
+          EOF
+          
+          [ -f .envs/dev/.env.minio ] || cat > .envs/dev/.env.minio << 'EOF'
+          MINIO_PORT=9000
+          MINIO_CONSOLE_PORT=9001
+          MINIO_ROOT_USER=minioadmin
+          MINIO_ROOT_PASSWORD=minioadmin
+          EOF
+          
+          [ -f .envs/dev/.env.redis ] || cat > .envs/dev/.env.redis << 'EOF'
+          REDIS_PORT=6379
+          REDIS_PASSWORD=dev_redis_password
+          REDIS_MAXMEMORY=1gb
+          REDIS_MAXMEMORY_POLICY=allkeys-lru
+          REDIS_MAXCLIENTS=1000
+          EOF
+          
+          [ -f .envs/dev/.env.atlas ] || cat > .envs/dev/.env.atlas << 'EOF'
+          DB_URL=postgres://postgres:dev_password@database:5432/golfapp?sslmode=disable
+          EOF
+
+      - name: Build app image with cache
+        uses: docker/build-push-action@v5
+        id: build
+        with:
+          context: .
+          file: ./infra/docker/app/Dockerfile
+          push: false
+          tags: golfapp-backend:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          load: true
+
+      - name: Start services
+        run: |
+          export ENV_NAME=dev
+          export ENV=dev
+          export DOCKER_BUILDKIT=1
+          export COMPOSE_DOCKER_CLI_BUILD=1
+
+          PROJECT_NAME=$(echo $(basename $(pwd)) | tr '[:upper:]' '[:lower:]')
+          docker tag golfapp-backend:latest ${PROJECT_NAME}:latest || true
+          make up env=dev
+        env:
+          ENV: dev
+          DOCKER_BUILDKIT: 1
+          COMPOSE_DOCKER_CLI_BUILD: 1
+
+      - name: Wait for database to be healthy
+        run: |
+          echo "Waiting for database to be ready..."
+          PROJECT_NAME=$(echo $(basename $(pwd)) | tr '[:upper:]' '[:lower:]')
+          timeout 60 bash -c "until docker compose -p ${PROJECT_NAME}-dev exec -T database pg_isready -U postgres; do sleep 2; done"
+
+      - name: Run migrations
+        run: |
+          make migrate env=dev
+        env:
+          ENV: dev
+
+      - name: Install Security Audit Tools
+        run: |
+          python3 -m pip install --upgrade pip
+          poetry run python -m pip install bandit pip-audit
+
+      - name: Run Security Gates
+        run: |
+          make security-ci
+          make preflight-prod
+
+      - name: Run Release Gate Tests
+        run: |
+          make ci-release-gate
+        env:
+          ENV: dev
+
+      - name: Cleanup
+        if: always()
+        run: |
+          make down env=dev
+        env:
+          ENV: dev

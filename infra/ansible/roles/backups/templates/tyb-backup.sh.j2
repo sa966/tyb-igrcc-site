@@ -1,0 +1,17 @@
+#!/bin/bash
+# {{ ansible_managed }}
+# Nightly backup: Postgres dump + MinIO files, kept {{ backup_retention_days }} days.
+# Restore with infra/ansible `make restore`.
+set -euo pipefail
+dir={{ backup_dir }}
+ts=$(date +%Y%m%d%H%M%S)
+mkdir -p "$dir"
+docker exec {{ db_container }} sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' | gzip > "$dir/{{ tyb_env }}-$ts-nightly.sql.gz.part"
+mv "$dir/{{ tyb_env }}-$ts-nightly.sql.gz.part" "$dir/{{ tyb_env }}-$ts-nightly.sql.gz"
+tar -C {{ tyb_dir }}/apps/api/data/{{ tyb_env }} -czf "$dir/{{ tyb_env }}-$ts-minio.tar.gz" minio
+{% if site_enabled %}
+tar -C {{ site_dir }} -czf "$dir/{{ tyb_env }}-$ts-site.tar.gz" data
+find "$dir" -maxdepth 1 -name '{{ tyb_env }}-*-site.tar.gz' -mtime +{{ backup_retention_days }} -delete
+{% endif %}
+find "$dir" -maxdepth 1 -name '{{ tyb_env }}-*-nightly.sql.gz' -mtime +{{ backup_retention_days }} -delete
+find "$dir" -maxdepth 1 -name '{{ tyb_env }}-*-minio.tar.gz' -mtime +{{ backup_retention_days }} -delete

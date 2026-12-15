@@ -1,0 +1,83 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "development",
+        "EXPO_PUBLIC_PAYSTACK_PUBLIC_KEY": "pk_test_f8f41900834155657255524ac94051a7fcba2c00"
+      },
+      "channel": "development"
+    },
+    "preview": {
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "staging",
+        "EXPO_PUBLIC_API_URL": "https://stg-admin.tybigrcc.ng",
+        "EXPO_PUBLIC_PAYSTACK_PUBLIC_KEY": "pk_test_f8f41900834155657255524ac94051a7fcba2c00",
+        "EXPO_PUBLIC_WEB_URL": "https://staging.tybgolfclub.aiq.ng"
+      },
+      "channel": "preview"
+    },
+    "production": {
+      "autoIncrement": false,
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "production",
+        "EXPO_PUBLIC_API_URL": "https://api.tybigrcc.ng",
+        "EXPO_PUBLIC_PAYSTACK_PUBLIC_KEY": "pk_live_dd2833872dc28c3124c4ff882cd5036836505bf2",
+        "NPM_CONFIG_NODE_LINKER": "hoisted",
+        "EXPO_PUBLIC_WS_URL": "wss://api.tybigrcc.ng/ws",
+        "EXPO_PUBLIC_WEB_URL": "https://tybgolfclub.aiq.ng"
+      },
+      "channel": "production",
+      "android": {
+        "credentialsSource": "local"
+      }
+    },
+    "staging": {
+      "autoIncrement": false,
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "staging",
+        "EXPO_PUBLIC_API_URL": "https://stg-admin.tybigrcc.ng",
+        "EXPO_PUBLIC_PAYSTACK_PUBLIC_KEY": "pk_test_f8f41900834155657255524ac94051a7fcba2c00",
+        "NPM_CONFIG_NODE_LINKER": "hoisted",
+        "EXPO_PUBLIC_WS_URL": "wss://stg-admin.tybigrcc.ng/ws",
+        "APP_VARIANT": "staging",
+        "EXPO_PUBLIC_WEB_URL": "https://staging.tybgolfclub.aiq.ng"
+      },
+      "channel": "staging",
+      "android": {
+        "credentialsSource": "local"
+      }
+    },
+    "staging-apk": {
+      "autoIncrement": false,
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "staging",
+        "EXPO_PUBLIC_API_URL": "https://stg-admin.tybigrcc.ng",
+        "EXPO_PUBLIC_PAYSTACK_PUBLIC_KEY": "pk_test_f8f41900834155657255524ac94051a7fcba2c00",
+        "NPM_CONFIG_NODE_LINKER": "hoisted",
+        "EXPO_PUBLIC_WS_URL": "wss://stg-admin.tybigrcc.ng/ws",
+        "APP_VARIANT": "staging",
+        "EXPO_PUBLIC_WEB_URL": "https://staging.tybgolfclub.aiq.ng"
+      },
+      "channel": "staging",
+      "android": {
+        "buildType": "apk"
+      }
+    }
+  },
+  "submit": {
+    "production": {},
+    "staging": {
+      "android": {
+        "track": "internal",
+        "releaseStatus": "draft"
+      }
+    }
+  }
+}

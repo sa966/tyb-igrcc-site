@@ -1,0 +1,24 @@
+services:
+  # Next.js Application
+  app:
+    container_name: tyb-staging-management
+    build:
+      context: ../..
+      dockerfile: infra/staging/Dockerfile
+      args:
+        - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}
+        - NEXT_PUBLIC_WS_URL=${NEXT_PUBLIC_WS_URL}
+        - NEXT_PUBLIC_STARTER_HOST=${NEXT_PUBLIC_STARTER_HOST}
+    env_file:
+      - .env.staging
+    ports:
+      - "5002:3000"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

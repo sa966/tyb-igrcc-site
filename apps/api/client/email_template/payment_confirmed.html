@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% set ok = (payment_status or "Paid") | lower in ("paid", "success", "successful", "confirmed", "completed") %}
+{% block title %}Payment receipt · {{ product_name }}{% endblock %}
+{% block preheader %}Your tee time{% if tee_date %} on {{ tee_date }}{% endif %} is confirmed{% if payment_amount %} · {{ payment_amount }} paid{% endif %}.{% endblock %}
+{% block eyebrow %}Booking confirmed{% endblock %}
+{% block heading %}Your tee time is booked{% endblock %}
+{% block content %}
+{{ ui.p("Hi " ~ (first_name or "there") ~ ", thanks for your payment. Your tee time is confirmed and this email is your receipt.") }}
+{% set when = [tee_date, tee_time] | select | join(", ") %}
+{% set line = "Tee time" ~ ((" · " ~ when) if when else "") ~ ((" (" ~ time_slot ~ ")") if time_slot else "") %}
+{{ ui.receipt(
+    number=(payment_reference or "—"),
+    date=payment_date,
+    items=[(line, payment_amount or "—")],
+    total=(payment_amount or "—"),
+    status=(payment_status or "Paid"),
+    status_tone=("success" if ok else "warning"),
+    meta=[("Reference", payment_reference)]
+) }}
+{% if wallet_note %}
+{{ ui.p(wallet_note) }}
+{% endif %}
+{% if qr_code %}
+{{ ui.qr(qr_code, "Show this at the starter's desk to check in. If the image doesn't load, give your reference instead.") }}
+{% endif %}
+{{ ui.p("Didn't make this payment? Contact us straight away using the details below.", muted=true) }}
+{% set link = app_url("/player/bookings") %}{% if link %}
+{{ ui.button(link, "View booking") }}
+{% endif %}
+{{ ui.signoff() }}
+{% endblock %}

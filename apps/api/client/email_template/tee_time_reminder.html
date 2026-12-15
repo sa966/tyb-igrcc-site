@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% import "_components.html" as ui with context %}
+{% block title %}Reminder: your tee time{% if tee_date %} on {{ tee_date }}{% endif %}{% if tee_time %} at {{ tee_time }}{% endif %} · {{ product_name }}{% endblock %}
+{% block preheader %}You're booked in{% if tee_date %} on {{ tee_date }}{% endif %}{% if tee_time %} at {{ tee_time }}{% endif %}. Please arrive 15 minutes early to check in.{% endblock %}
+{% block eyebrow %}Tee time reminder{% endblock %}
+{% block heading %}Your tee time is coming up{% endblock %}
+{% block content %}
+{{ ui.p("Hi " ~ (first_name or "there") ~ ", this is a reminder of your upcoming tee time. We look forward to seeing you on the course.") }}
+{{ ui.details([("Date", tee_date), ("Time", tee_time)]) }}
+{{ ui.p("Please arrive at least 15 minutes before your tee time so check-in goes smoothly.") }}
+{{ ui.p("Need to cancel or change your booking? Contact the club using the details below.", muted=true) }}
+{{ ui.signoff() }}
+{% endblock %}

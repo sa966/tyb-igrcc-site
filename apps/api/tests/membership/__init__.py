@@ -1,0 +1,1 @@
+"""membership module integration tests."""

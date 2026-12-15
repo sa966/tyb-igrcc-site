@@ -1,0 +1,70 @@
+# {{ ansible_managed }}
+{% set legacy_re = legacy_domain | regex_replace('\\.', '\\\\.') %}
+{% if legacy_domain and legacy_redirects %}
+# Legacy domain: its web pages move to {{ tyb_zone }}. The API, live updates,
+# files, the app's shared links (/a, /follow, /news, /app), app-link files,
+# legal pages and public forms stay until it is retired.
+map "$host$request_uri" $tyb_old_redirect {
+    default "";
+    "~^{{ legacy_re }}/repository/?(?<rest>.*)$" "https://repository.{{ tyb_zone }}/$rest";
+    "~^{{ legacy_re }}/scoreboard/?(?<rest>.*)$" "https://scoreboard.{{ tyb_zone }}/$rest";
+    "~^{{ legacy_re }}/starter-portal/?(?<rest>.*)$" "https://starter.{{ tyb_zone }}/$rest";
+    "~^{{ legacy_re }}/(api|ws|s3|_next|\.well-known|a/|follow|news|app|privacy|terms|club-rules|delete-account|support|icons|sounds|images|og-image|logo|aiq-logo|manifest|sw\.js|favicon|robots|sitemap)" "";
+    "~^{{ legacy_re }}(?<rest>/.*)$" "https://admin.{{ tyb_zone }}$rest";
+}
+{% endif %}
+
+server {
+    listen 80;
+    server_name {{ (tyb_fqdns + ([legacy_domain] if legacy_domain else [])) | join(' ') }};
+    return 301 https://$host$request_uri;
+}
+{% if zone_root_redirect | default(false) %}
+
+server {
+    listen 80;
+    listen 443 ssl http2;
+    server_name {{ tyb_zone }} www.{{ tyb_zone }};
+{% if use_origin_cert %}
+    ssl_certificate /etc/ssl/tyb/origin.pem;
+    ssl_certificate_key /etc/ssl/tyb/origin.key;
+{% else %}
+    ssl_certificate /etc/ssl/tyb/legacy-fullchain.pem;
+    ssl_certificate_key /etc/ssl/tyb/legacy-privkey.pem;
+{% endif %}
+    ssl_protocols TLSv1.2 TLSv1.3;
+    return 301 https://admin.{{ tyb_zone }}$request_uri;
+}
+{% endif %}
+
+server {
+    listen 443 ssl http2;
+    server_name {{ tyb_fqdns | join(' ') }};
+{% if use_origin_cert %}
+    ssl_certificate /etc/ssl/tyb/origin.pem;
+    ssl_certificate_key /etc/ssl/tyb/origin.key;
+{% else %}
+    ssl_certificate /etc/ssl/tyb/legacy-fullchain.pem;
+    ssl_certificate_key /etc/ssl/tyb/legacy-privkey.pem;
+{% endif %}
+    ssl_protocols TLSv1.2 TLSv1.3;
+{% if api_root_redirect %}
+    if ($host = api.{{ tyb_zone }}) { rewrite ^/$ https://admin.{{ tyb_zone }}/ redirect; }
+{% endif %}
+    include /etc/nginx/snippets/tyb-{{ tyb_env }}-locations.conf;
+}
+{% if legacy_domain %}
+
+server {
+    listen 443 ssl http2;
+    server_name {{ legacy_domain }};
+    ssl_certificate /etc/ssl/tyb/legacy-fullchain.pem;
+    ssl_certificate_key /etc/ssl/tyb/legacy-privkey.pem;
+    ssl_trusted_certificate /etc/ssl/tyb/legacy-chain.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+{% if legacy_redirects %}
+    if ($tyb_old_redirect) { return 302 $tyb_old_redirect; }
+{% endif %}
+    include /etc/nginx/snippets/tyb-{{ tyb_env }}-locations.conf;
+}
+{% endif %}

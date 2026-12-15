@@ -1,0 +1,12 @@
+all:
+  vars:
+    ansible_user: root
+  children:
+    prod:
+      hosts:
+        tyb-prod-1:
+          ansible_host: 142.93.251.196 # `terraform -chdir=../terraform output prod_ip` after a rebuild
+    staging:
+      hosts:
+        tyb-staging:
+          ansible_host: 159.65.100.108 # shared with other projects: only TYB files/containers are managed

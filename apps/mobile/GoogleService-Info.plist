@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>772562400666-1fsuatdaqon4flp8n9at65v24f9heteh.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.772562400666-1fsuatdaqon4flp8n9at65v24f9heteh</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>772562400666-7udpmj1e2l4nnn0gvlseen57ru2n4ibo.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyBeNhwsIY5yaO0deuL6Fx8h6D94AG_WJBw</string>
+	<key>GCM_SENDER_ID</key>
+	<string>772562400666</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.tybigcc.aiq</string>
+	<key>PROJECT_ID</key>
+	<string>tyb-golf-1997f</string>
+	<key>STORAGE_BUCKET</key>
+	<string>tyb-golf-1997f.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:772562400666:ios:1d953ecfbd2d20a7bff623</string>
+</dict>
+</plist>
